@@ -5,6 +5,10 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+### Added
+- Documented the `first_name` and `last_name` body parameters for `POST /api/v2/persons` and `PATCH /api/v2/persons/{id}`. Neither endpoint accepts them together with `name`. On `POST`, send both; one of them can be an empty string. On `PATCH`, you can send just one; the other keeps its current value. Separate first and last names are saved as given, without automatic name splitting.
+### Changed
+- `name` is no longer marked as required in the `POST /api/v2/persons` request body, because `first_name` and `last_name` can be sent instead.
 
 ## [19.2.1](https://github.com/pipedrive/client-php/compare/19.2.0...19.2.1) (2026-11-06)
 ### Fixed
