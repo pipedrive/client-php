@@ -5,6 +5,8 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+### Fixed
+- The `custom_fields` query parameter description of v2 deals, activities, persons, organizations and products endpoints no longer lists placeholder examples, which callers were copying into requests. It now says only existing custom field keys are accepted and to omit the parameter to get all custom fields
 
 ## [19.2.1](https://github.com/pipedrive/client-php/compare/19.2.0...19.2.1) (2026-11-06)
 ### Fixed
