@@ -5,6 +5,9 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+### Added
+- Added the `converted` query parameter to `GET /v1/leads` and `GET /v1/leads/archived` to also return leads that were converted to a deal
+- Added the `deal_id` field (the deal the lead was converted to, `null` unless converted) to lead responses of `GET /v1/leads`, `GET /v1/leads/archived`, `POST /v1/leads`, `GET /v1/leads/{id}` and `PATCH /v1/leads/{id}`
 
 ## [19.2.1](https://github.com/pipedrive/client-php/compare/19.2.0...19.2.1) (2026-11-06)
 ### Fixed

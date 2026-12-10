@@ -78,7 +78,7 @@ class PatchDealRequestBody implements ModelInterface, ArrayAccess, JsonSerializa
         'is_archived' => 'bool',
         'archive_time' => 'string',
         'status' => 'string',
-        'probability' => 'float',
+        'probability' => 'int',
         'lost_reason' => 'string',
         'visible_to' => 'int',
         'close_time' => 'string',
@@ -289,6 +289,25 @@ class PatchDealRequestBody implements ModelInterface, ArrayAccess, JsonSerializa
         return self::$openAPIModelName;
     }
 
+    const STATUS_OPEN = 'open';
+    const STATUS_WON = 'won';
+    const STATUS_LOST = 'lost';
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @phpstan-return  array<string|int>
+     * @phpsalm-return  array<string|int>
+     * @return (string|int)[]
+     */
+    public function getStatusAllowableValues(): array
+    {
+        return [
+            self::STATUS_OPEN,
+            self::STATUS_WON,
+            self::STATUS_LOST,
+        ];
+    }
 
     /**
      * Associative array for storing property values
@@ -345,6 +364,35 @@ class PatchDealRequestBody implements ModelInterface, ArrayAccess, JsonSerializa
     {
         $invalidProperties = [];
 
+        if (!is_null($this->container['title']) && (mb_strlen($this->container['title']) > 255)) {
+            $invalidProperties[] = "invalid value for 'title', the character length must be smaller than or equal to 255.";
+        }
+
+        if (!is_null($this->container['title']) && (mb_strlen($this->container['title']) < 1)) {
+            $invalidProperties[] = "invalid value for 'title', the character length must be bigger than or equal to 1.";
+        }
+
+        $allowedValues = $this->getStatusAllowableValues();
+        if (!is_null($this->container['status']) && !in_array($this->container['status'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'status', must be one of '%s'",
+                $this->container['status'],
+                implode("', '", $allowedValues)
+            );
+        }
+
+        if (!is_null($this->container['probability']) && ($this->container['probability'] > 100)) {
+            $invalidProperties[] = "invalid value for 'probability', must be smaller than or equal to 100.";
+        }
+
+        if (!is_null($this->container['probability']) && ($this->container['probability'] < 0)) {
+            $invalidProperties[] = "invalid value for 'probability', must be bigger than or equal to 0.";
+        }
+
+        if (!is_null($this->container['lost_reason']) && (mb_strlen($this->container['lost_reason']) > 255)) {
+            $invalidProperties[] = "invalid value for 'lost_reason', the character length must be smaller than or equal to 255.";
+        }
+
         return $invalidProperties;
     }
 
@@ -379,6 +427,13 @@ class PatchDealRequestBody implements ModelInterface, ArrayAccess, JsonSerializa
      */
     public function setTitle($title): self
     {
+        if (!is_null($title) && (mb_strlen($title) > 255)) {
+            throw new \InvalidArgumentException('invalid length for $title when calling PatchDealRequestBody., must be smaller than or equal to 255.');
+        }
+        if (!is_null($title) && (mb_strlen($title) < 1)) {
+            throw new \InvalidArgumentException('invalid length for $title when calling PatchDealRequestBody., must be bigger than or equal to 1.');
+        }
+
         $this->container['title'] = $title;
 
         return $this;
@@ -613,7 +668,7 @@ class PatchDealRequestBody implements ModelInterface, ArrayAccess, JsonSerializa
     /**
      * Sets archive_time
      *
-     * @param string|null $archive_time The optional date and time of archiving the deal in UTC. Format: YYYY-MM-DD HH:MM:SS. If omitted and `is_archived` is true, it will be set to the current date and time.
+     * @param string|null $archive_time The optional date and time of archiving the deal. In RFC3339 format without fractional seconds, e.g. 2025-01-01T10:20:00Z. If omitted and `is_archived` is true, it will be set to the current date and time.
      *
      * @return self
      */
@@ -643,6 +698,16 @@ class PatchDealRequestBody implements ModelInterface, ArrayAccess, JsonSerializa
      */
     public function setStatus($status): self
     {
+        $allowedValues = $this->getStatusAllowableValues();
+        if (!is_null($status) && !in_array($status, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'status', must be one of '%s'",
+                    $status,
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
         $this->container['status'] = $status;
 
         return $this;
@@ -651,7 +716,7 @@ class PatchDealRequestBody implements ModelInterface, ArrayAccess, JsonSerializa
     /**
      * Gets probability
      *
-     * @return float|null
+     * @return int|null
      */
     public function getProbability()
     {
@@ -661,12 +726,20 @@ class PatchDealRequestBody implements ModelInterface, ArrayAccess, JsonSerializa
     /**
      * Sets probability
      *
-     * @param float|null $probability The success probability percentage of the deal
+     * @param int|null $probability The success probability percentage of the deal
      *
      * @return self
      */
     public function setProbability($probability): self
     {
+
+        if (!is_null($probability) && ($probability > 100)) {
+            throw new \InvalidArgumentException('invalid value for $probability when calling PatchDealRequestBody., must be smaller than or equal to 100.');
+        }
+        if (!is_null($probability) && ($probability < 0)) {
+            throw new \InvalidArgumentException('invalid value for $probability when calling PatchDealRequestBody., must be bigger than or equal to 0.');
+        }
+
         $this->container['probability'] = $probability;
 
         return $this;
@@ -691,6 +764,10 @@ class PatchDealRequestBody implements ModelInterface, ArrayAccess, JsonSerializa
      */
     public function setLostReason($lost_reason): self
     {
+        if (!is_null($lost_reason) && (mb_strlen($lost_reason) > 255)) {
+            throw new \InvalidArgumentException('invalid length for $lost_reason when calling PatchDealRequestBody., must be smaller than or equal to 255.');
+        }
+
         $this->container['lost_reason'] = $lost_reason;
 
         return $this;
@@ -733,7 +810,7 @@ class PatchDealRequestBody implements ModelInterface, ArrayAccess, JsonSerializa
     /**
      * Sets close_time
      *
-     * @param string|null $close_time The date and time of closing the deal. Can only be set if deal status is won or lost.
+     * @param string|null $close_time The date and time of closing the deal. Can only be set if deal status is won or lost. In RFC3339 format without fractional seconds, e.g. 2025-01-01T10:20:00Z.
      *
      * @return self
      */
@@ -757,7 +834,7 @@ class PatchDealRequestBody implements ModelInterface, ArrayAccess, JsonSerializa
     /**
      * Sets won_time
      *
-     * @param string|null $won_time The date and time of changing the deal status as won. Can only be set if deal status is won.
+     * @param string|null $won_time The date and time of changing the deal status as won. Can only be set if deal status is won. In RFC3339 format without fractional seconds, e.g. 2025-01-01T10:20:00Z.
      *
      * @return self
      */
@@ -781,7 +858,7 @@ class PatchDealRequestBody implements ModelInterface, ArrayAccess, JsonSerializa
     /**
      * Sets lost_time
      *
-     * @param string|null $lost_time The date and time of changing the deal status as lost. Can only be set if deal status is lost.
+     * @param string|null $lost_time The date and time of changing the deal status as lost. Can only be set if deal status is lost. In RFC3339 format without fractional seconds, e.g. 2025-01-01T10:20:00Z.
      *
      * @return self
      */
