@@ -5,6 +5,11 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+### Changed
+- Breaking: request fields of `PATCH /api/v2/organizations/{id}` and `PATCH /api/v2/persons/{id}` that the API already rejects `null` for with a 400 are no longer marked `nullable`, so the Node.js SDK types narrow from nullable `T | null` to non-nullable `T`:
+  - `address`, `website`, `linkedin`, `industry`, `annual_revenue` and `employee_count` in the `PATCH /api/v2/organizations/{id}` request body
+  - `postal_address` in the `PATCH /api/v2/persons/{id}` request body
+- The `address` and `postal_address` descriptions of those request bodies now say to send an empty object `{}` to clear the address. Responses and the `POST` request bodies are unchanged
 
 ## [19.2.1](https://github.com/pipedrive/client-php/compare/19.2.0...19.2.1) (2026-11-06)
 ### Fixed
