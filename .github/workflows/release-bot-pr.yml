@@ -1,0 +1,72 @@
+name: Release bot PR
+
+# Releases a bot PR ("Build N - version-X", opened by api-docs) with .github/release/cli.ts:
+# merges master into it, adds the CHANGELOG heading, pushes "Release vX.Y.Z" to the PR
+# branch, squash merges the PR and tags X.Y.Z on the squash commit. All logic is in the
+# script, see .github/release/README.md.
+#
+# Runs when api-docs adds the php-version-* label to its PR, or by hand to retry:
+#   gh workflow run release-bot-pr.yml --repo pipedrive/client-php -f pr_number=<n> -f dry_run=false
+#
+# pull_request_target, not pull_request: this file and the script always come from master,
+# never from the PR (a pull_request run uses the workflow file of the PR's merge ref, and
+# gets no run at all when the PR has conflicts). The PR's content is only read as data by
+# git; nothing from the PR branch is run.
+
+on:
+  pull_request_target:
+    types: [labeled]
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: Bot PR to release
+        required: true
+        type: string
+      dry_run:
+        description: Do everything except push, merge and tag
+        required: false
+        type: boolean
+        default: true
+
+# One release at a time, and never cancel a release in progress. GitHub keeps only the
+# newest pending run: the run that goes ahead lists older queued PRs in its summary.
+concurrency:
+  group: release-php
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  release:
+    name: Release PR #${{ inputs.pr_number || github.event.pull_request.number }}
+    if: >-
+      github.ref == 'refs/heads/master' && (
+        github.event_name == 'workflow_dispatch' || (
+          startsWith(github.event.label.name, 'php-version-') &&
+          github.event.pull_request.user.login == 'pipedrive-github-actions-bot[bot]'
+        )
+      )
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout master
+        uses: actions/checkout@v4
+        with:
+          ref: master
+          # Full history and tags: the PR branch is merged with master and the release tagged
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event_name == 'workflow_dispatch' && inputs.pr_number || github.event.pull_request.number }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || 'false' }}
+        run: node .github/release/cli.ts --pr "${PR_NUMBER}" --dry-run "${DRY_RUN}"
