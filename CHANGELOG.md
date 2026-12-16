@@ -6,6 +6,14 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+## [19.4.0](https://github.com/pipedrive/client-php/compare/19.3.0...19.4.0) (2026-12-16)
+### Added
+- Added optional PKCE support to the OAuth helpers in `Configuration` (v1 and v2): `getAuthorizationPageUrl()` accepts optional `$state`, `$codeChallenge` and `$codeChallengeMethod` (default `S256`) arguments, and `authorize()` accepts an optional `$codeVerifier` argument that is sent as `code_verifier`.
+- Added static helpers `Configuration::generateCodeVerifier()` and `Configuration::generateCodeChallenge()`.
+- Added a "Using PKCE" section and `state` validation examples to the OAuth section of the README.
+### Changed
+- OAuth token requests (`authorize()`, `refreshToken()` and token revocation) now create their HTTP client through a new protected `createOAuthHttpClient()` method, so it can be overridden in subclasses.
+
 ## [19.3.0](https://github.com/pipedrive/client-php/compare/19.2.1...19.3.0) (2026-12-16)
 ### Added
 - Documented new `track_open` and `track_click` fields on the Person object (enum: `no_preference_set`, `consent_given`, `consent_declined`). They are returned and accepted only if the company has the "Email tracking consent" setting enabled.
