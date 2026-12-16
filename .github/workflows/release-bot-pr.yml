@@ -1,7 +1,7 @@
 name: Release bot PR
 
 # When api-docs labels its bot PR php-version-patch|minor|major: merges master into the PR,
-# runs .github/scripts/prepare-release.sh (CHANGELOG + user agent), pushes "Release vX.Y.Z",
+# runs .github/scripts/prepare_release.py (CHANGELOG + user agent), pushes "Release vX.Y.Z",
 # squash merges the PR and pushes the annotated tag X.Y.Z, which Packagist picks up.
 # Anything refused (conflicts, workflow changes from master, repeated or empty notes, an
 # existing tag, a refused merge) fails the run with the reason. Fix it, then retry by
@@ -61,7 +61,7 @@ jobs:
       - name: Refuse workflow changes from master
         run: git diff --quiet "$HEAD_SHA" HEAD -- .github/workflows || { echo "::error::Merging master brings .github/workflows changes, which GITHUB_TOKEN cannot push. Merge master into $HEAD_REF by hand, then re-label the PR"; exit 1; }
       - name: Prepare the release
-        run: '"$GITHUB_WORKSPACE/release-tools/.github/scripts/prepare-release.sh" "${LABEL#php-version-}"'
+        run: 'python3 "$GITHUB_WORKSPACE/release-tools/.github/scripts/prepare_release.py" "${LABEL#php-version-}"'
       - name: Commit and push
         run: git diff --quiet || git commit -qam "Release v$VERSION"; git push origin HEAD
       - name: Squash merge
