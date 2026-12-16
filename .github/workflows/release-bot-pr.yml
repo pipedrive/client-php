@@ -1,17 +1,22 @@
 name: Release bot PR
 
-# Releases a bot PR ("Build N - version-X", opened by api-docs) with .github/release/cli.ts:
-# merges master into it, adds the CHANGELOG heading, pushes "Release vX.Y.Z" to the PR
-# branch, squash merges the PR and tags X.Y.Z on the squash commit. All logic is in the
-# script, see .github/release/README.md.
+# Releases a bot PR ("Build N - version-X", opened by api-docs): merges master into it,
+# moves the CHANGELOG Unreleased notes under "## [X.Y.Z]", bumps the user agent on a major,
+# pushes "Release vX.Y.Z" to the PR branch, squash merges the PR and tags X.Y.Z on the
+# squash commit. Packagist picks the tag up through its GitHub hook.
 #
-# Runs when api-docs adds the php-version-* label to its PR, or by hand to retry:
+# Runs when api-docs adds php-version-patch|minor|major to its PR, or by hand to retry:
 #   gh workflow run release-bot-pr.yml --repo pipedrive/client-php -f pr_number=<n> -f dry_run=false
+# dry_run (default true) does everything except push, merge and tag.
 #
-# pull_request_target, not pull_request: this file and the script always come from master,
-# never from the PR (a pull_request run uses the workflow file of the PR's merge ref, and
-# gets no run at all when the PR has conflicts). The PR's content is only read as data by
-# git; nothing from the PR branch is run.
+# A PR is left unreleased, with the reason in the job summary, when it conflicts with
+# master, when merging master would bring .github/workflows changes (GITHUB_TOKEN cannot
+# push those: merge master into the PR branch by hand, then retry), or when GitHub refuses
+# the merge.
+#
+# pull_request_target: this file always comes from master, never from the PR. The PR
+# branch is only read and edited through git; nothing from it is run. Every value reaches
+# the scripts through env, never through ${{ }} inside run.
 
 on:
   pull_request_target:
@@ -29,7 +34,7 @@ on:
         default: true
 
 # One release at a time, and never cancel a release in progress. GitHub keeps only the
-# newest pending run: the run that goes ahead lists older queued PRs in its summary.
+# newest pending run: the summary lists older open bot PRs with their retry command.
 concurrency:
   group: release-php
   cancel-in-progress: false
@@ -37,6 +42,10 @@ concurrency:
 permissions:
   contents: write
   pull-requests: write
+
+defaults:
+  run:
+    shell: bash --noprofile --norc -euo pipefail {0}
 
 jobs:
   release:
@@ -49,24 +58,200 @@ jobs:
         )
       )
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      BOT: pipedrive-github-actions-bot[bot]
+      PR_NUMBER: ${{ github.event_name == 'workflow_dispatch' && inputs.pr_number || github.event.pull_request.number }}
+      DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || 'false' }}
+      # sed -nE script: the first "## [X.Y.Z]" version of a CHANGELOG
+      TOP_VERSION: '0,/^## \[[0-9]+\.[0-9]+\.[0-9]+\]/s/^## \[([0-9]+\.[0-9]+\.[0-9]+)\].*/\1/p'
     steps:
       - name: Checkout master
         uses: actions/checkout@v4
         with:
           ref: master
-          # Full history and tags: the PR branch is merged with master and the release tagged
-          fetch-depth: 0
+          fetch-depth: 0 # all branches and tags
           persist-credentials: false
 
-      - name: Setup Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: 24
+      - name: Resolve PR
+        run: |
+          [[ "$PR_NUMBER" =~ ^[0-9]+$ ]] || { echo "::error::pr_number '$PR_NUMBER' is not a number"; exit 1; }
+          pr=$(gh api "repos/$REPO/pulls/$PR_NUMBER")
+          field() { jq -r "$1" <<<"$pr"; }
+          labels=$(field '[.labels[].name | select(startswith("php-version-"))] | join(" ")')
+          echo "PR #$PR_NUMBER: state=$(field .state) merged=$(field .merged) base=$(field .base.ref) labels=$labels"
+          [ "$(field .user.login)" = "$BOT" ] || { echo "::error::PR #$PR_NUMBER is not opened by $BOT"; exit 1; }
+          [ "$(field .base.ref)" = master ] || { echo "::error::PR #$PR_NUMBER does not target master"; exit 1; }
+          [ "$(field .head.repo.full_name)" = "$REPO" ] || { echo "::error::PR #$PR_NUMBER is not a branch of $REPO"; exit 1; }
+          case "$labels" in
+            php-version-major|php-version-minor|php-version-patch) ;;
+            *) echo "::error::PR #$PR_NUMBER needs exactly one of php-version-major|minor|patch, has: '$labels'"; exit 1 ;;
+          esac
+          if [ "$(field .merged)" = true ]; then
+            echo "MERGED_AS=$(field .merge_commit_sha)" >> "$GITHUB_ENV"
+          elif [ "$(field .state)" != open ]; then
+            echo "::error::PR #$PR_NUMBER is closed"; exit 1
+          fi
+          head_ref=$(field .head.ref)
+          git check-ref-format --branch "$head_ref" >/dev/null
+          {
+            echo "BUMP=${labels#php-version-}"
+            echo "HEAD_REF=$head_ref"
+            echo "HEAD_SHA=$(field .head.sha)"
+          } >> "$GITHUB_ENV"
 
-      - name: Release
-        env:
-          GH_TOKEN: ${{ github.token }}
-          PR_NUMBER: ${{ github.event_name == 'workflow_dispatch' && inputs.pr_number || github.event.pull_request.number }}
-          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || 'false' }}
-        run: node .github/release/cli.ts --pr "${PR_NUMBER}" --dry-run "${DRY_RUN}"
+      - name: Compute version
+        run: |
+          latest=$(git tag --list | { grep -E '^[0-9]+\.[0-9]+\.[0-9]+$' || true; } | sort -V | tail -n 1)
+          [ -n "$latest" ] || { echo "::error::No X.Y.Z tag found"; exit 1; }
+          IFS=. read -r major minor patch <<<"$latest"
+          case "$BUMP" in
+            major) version="$((major + 1)).0.0" ;;
+            minor) version="$major.$((minor + 1)).0" ;;
+            patch) version="$major.$minor.$((patch + 1))" ;;
+          esac
+          if [ -n "${MERGED_AS:-}" ]; then
+            # Re-run for a merged PR: its version is the newest heading of its CHANGELOG
+            version=$(git show "$MERGED_AS:CHANGELOG.md" | sed -nE "$TOP_VERSION")
+            if git rev-parse -q --verify "refs/tags/$version" >/dev/null; then
+              echo "PR #$PR_NUMBER is already merged and released as $version, nothing to do." >> "$GITHUB_STEP_SUMMARY"
+              echo "STOP=true" >> "$GITHUB_ENV"
+              exit 0
+            fi
+            echo "::error::PR #$PR_NUMBER is merged as $MERGED_AS but $version is not tagged. Tag it by hand:" \
+              "gh api repos/$REPO/git/refs -f ref=refs/tags/$version -f sha=$MERGED_AS"
+            exit 1
+          fi
+          if git rev-parse -q --verify "refs/tags/$version" >/dev/null; then
+            echo "::error::Tag $version already exists (latest $latest + $BUMP). Check the tags and CHANGELOG.md."
+            exit 1
+          fi
+          echo "Latest tag $latest, $BUMP bump: releasing $version"
+          { echo "LATEST=$latest"; echo "VERSION=$version"; } >> "$GITHUB_ENV"
+
+      - name: Merge master into the PR branch
+        if: env.STOP != 'true'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git fetch --force origin "+refs/heads/$HEAD_REF:refs/remotes/origin/$HEAD_REF"
+          if [ "$(git rev-parse "origin/$HEAD_REF")" != "$HEAD_SHA" ]; then
+            echo "::error::PR #$PR_NUMBER changed while it was being released, retry"; exit 1
+          fi
+          git checkout --quiet -B "$HEAD_REF" "$HEAD_SHA"
+          retry="gh workflow run release-bot-pr.yml --repo $REPO -f pr_number=$PR_NUMBER -f dry_run=false"
+          stop() {
+            printf ':warning: PR #%s was not released: %s\n\nRetry once it is fixed: `%s`\n' "$PR_NUMBER" "$1" "$retry" >> "$GITHUB_STEP_SUMMARY"
+            echo "STOP=true" >> "$GITHUB_ENV"
+            exit 0
+          }
+          if ! git merge --no-ff --no-edit origin/master; then
+            conflicts=$(git diff --name-only --diff-filter=U | paste -sd, -)
+            git merge --abort
+            stop "it has merge conflicts with master ($conflicts)."
+          fi
+          workflows=$(git diff --name-only "$HEAD_SHA" HEAD -- .github/workflows | paste -sd, -)
+          if [ -n "$workflows" ]; then
+            stop "merging master brings workflow changes ($workflows), which GITHUB_TOKEN cannot push. Merge master into $HEAD_REF by hand (or Update branch on GitHub)."
+          fi
+
+      - name: Update CHANGELOG.md
+        if: env.STOP != 'true'
+        run: |
+          [ -f CHANGELOG.md ] && [ ! -L CHANGELOG.md ] || { echo "::error::CHANGELOG.md is not a regular file"; exit 1; }
+          top=$(sed -nE "$TOP_VERSION" CHANGELOG.md)
+          entries=$(awk '/^## \[Unreleased\]/ { s = 1; next } /^## \[/ { s = 0 } s && NF' CHANGELOG.md)
+          if [ "$top" = "$VERSION" ] && [ -z "$entries" ]; then
+            echo "CHANGELOG.md already has $VERSION (a retry), leaving it unchanged"; exit 0
+          fi
+          [ "$top" = "$LATEST" ] || { echo "::error::Newest CHANGELOG.md version is $top, expected $LATEST"; exit 1; }
+          [ -n "$entries" ] || { echo "::error::Nothing to release: ## [Unreleased] in CHANGELOG.md is empty"; exit 1; }
+          heading="## [$VERSION](https://github.com/$REPO/compare/$LATEST...$VERSION) ($(date -u +%F))"
+          # "## [Unreleased]", a blank line, then the new heading right above the notes
+          awk -v heading="$heading" '
+            !done && /^## \[Unreleased\]/ { print; print ""; print heading; done = 1; skip = 1; next }
+            skip && !NF { next }
+            { skip = 0; print }
+          ' CHANGELOG.md > "$RUNNER_TEMP/CHANGELOG.md"
+          mv "$RUNNER_TEMP/CHANGELOG.md" CHANGELOG.md
+          git --no-pager diff -- CHANGELOG.md
+
+      - name: Bump the user agent
+        if: env.STOP != 'true' && env.BUMP == 'major'
+        run: |
+          for file in lib/versions/*/Configuration.php; do
+            [ -f "$file" ] && [ ! -L "$file" ] || { echo "::error::$file is not a regular file"; exit 1; }
+            grep -q 'Pipedrive-SDK-PHP-[0-9]*\.x' "$file" || { echo "::error::No user agent in $file"; exit 1; }
+            sed -i -E "s/Pipedrive-SDK-PHP-[0-9]+\.x/Pipedrive-SDK-PHP-${VERSION%%.*}.x/g" "$file"
+          done
+          git --no-pager diff -- lib/versions
+
+      - name: Commit and push
+        if: env.STOP != 'true'
+        run: |
+          git add CHANGELOG.md lib/versions
+          if git diff --cached --quiet; then
+            echo "The release changes are already committed on the PR branch"
+          else
+            git commit --quiet -m "Release v$VERSION"
+          fi
+          echo "RELEASE_SHA=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+          git --no-pager log --oneline --graph -5
+          git --no-pager diff --stat origin/master HEAD
+          if [ "$DRY_RUN" = true ]; then
+            echo "Dry run: not pushing to $HEAD_REF"; exit 0
+          fi
+          # The token goes to git as a header through env, never in a URL or on the command line
+          GIT_CONFIG_COUNT=1 \
+            GIT_CONFIG_KEY_0=http.https://github.com/.extraheader \
+            GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)" \
+            git push origin "HEAD:refs/heads/$HEAD_REF"
+
+      - name: Squash merge
+        if: env.STOP != 'true' && env.DRY_RUN != 'true'
+        run: |
+          # Wait for GitHub to see the pushed commit as the PR head
+          for _ in $(seq 20); do
+            [ "$(gh api "repos/$REPO/pulls/$PR_NUMBER" --jq .head.sha)" = "$RELEASE_SHA" ] && break
+            sleep 3
+          done
+          title=$(gh api "repos/$REPO/pulls/$PR_NUMBER" --jq .title)
+          # sha: GitHub refuses the merge if anything was pushed after the release commit
+          if ! merge=$(gh api -X PUT "repos/$REPO/pulls/$PR_NUMBER/merge" -f merge_method=squash \
+            -f sha="$RELEASE_SHA" -f commit_title="Release v$VERSION" -f commit_message="$title (#$PR_NUMBER)" 2>"$RUNNER_TEMP/merge.err"); then
+            printf ':warning: PR #%s is not mergeable, nothing was tagged: %s\n\nRetry: `gh workflow run release-bot-pr.yml --repo %s -f pr_number=%s -f dry_run=false`\n' \
+              "$PR_NUMBER" "$(cat "$RUNNER_TEMP/merge.err")" "$REPO" "$PR_NUMBER" >> "$GITHUB_STEP_SUMMARY"
+            echo "STOP=true" >> "$GITHUB_ENV"
+            exit 0
+          fi
+          echo "SQUASH_SHA=$(jq -r .sha <<<"$merge")" >> "$GITHUB_ENV"
+
+      - name: Tag the squash commit
+        if: env.STOP != 'true' && env.DRY_RUN != 'true'
+        run: |
+          gh api "repos/$REPO/git/refs" -f ref="refs/tags/$VERSION" -f sha="$SQUASH_SHA" --jq .ref
+
+      - name: Summary
+        if: always()
+        run: |
+          [[ "$PR_NUMBER" =~ ^[0-9]+$ ]] || exit 0
+          {
+            if [ "${STOP:-}" = true ]; then
+              :
+            elif [ -n "${SQUASH_SHA:-}" ]; then
+              echo "Released **$VERSION** from #$PR_NUMBER: tag https://github.com/$REPO/releases/tag/$VERSION"
+              echo "Packagist: https://packagist.org/packages/pipedrive/pipedrive"
+            elif [ "$DRY_RUN" = true ] && [ -n "${RELEASE_SHA:-}" ]; then
+              echo "Dry run: would push ${RELEASE_SHA:0:7} to $HEAD_REF, squash merge #$PR_NUMBER as \"Release v$VERSION\" and tag $VERSION."
+            fi
+            older=$(gh api "repos/$REPO/pulls?state=open&base=master&per_page=100" | jq -r --arg bot "$BOT" --argjson n "$PR_NUMBER" \
+              '.[] | select(.user.login == $bot and .number < $n and any(.labels[]; .name | startswith("php-version-"))) | .number' | sort -n)
+            if [ -n "$older" ]; then
+              echo; echo "Older bot PRs still open, release them oldest first:"
+              for n in $older; do
+                echo "- #$n: \`gh workflow run release-bot-pr.yml --repo $REPO -f pr_number=$n -f dry_run=false\`"
+              done
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
