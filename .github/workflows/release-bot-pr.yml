@@ -2,17 +2,17 @@ name: Release bot PR
 
 # Releases a bot PR ("Build N - version-X", opened by api-docs): merges master into it,
 # moves the CHANGELOG Unreleased notes under "## [X.Y.Z]", bumps the user agent on a major,
-# pushes "Release vX.Y.Z" to the PR branch, squash merges the PR and tags X.Y.Z on the
-# squash commit. Packagist picks the tag up through its GitHub hook.
+# pushes "Release vX.Y.Z" to the PR branch, squash merges the PR and tags X.Y.Z (annotated)
+# on the squash commit. Packagist picks the tag up through its GitHub hook.
 #
 # Runs when api-docs adds php-version-patch|minor|major to its PR, or by hand to retry:
 #   gh workflow run release-bot-pr.yml --repo pipedrive/client-php -f pr_number=<n> -f dry_run=false
 # dry_run (default true) does everything except push, merge and tag.
 #
 # A PR is left unreleased, with the reason in the job summary, when it conflicts with
-# master, when merging master would bring .github/workflows changes (GITHUB_TOKEN cannot
-# push those: merge master into the PR branch by hand, then retry), or when GitHub refuses
-# the merge.
+# master, when its Unreleased notes repeat notes of a released version, when merging
+# master would bring .github/workflows changes (GITHUB_TOKEN cannot push those: merge
+# master into the PR branch by hand, then retry), or when GitHub refuses the merge.
 #
 # pull_request_target: this file always comes from master, never from the PR. The PR
 # branch is only read and edited through git; nothing from it is run. Every value reaches
@@ -168,6 +168,18 @@ jobs:
           fi
           [ "$top" = "$LATEST" ] || { echo "::error::Newest CHANGELOG.md version is $top, expected $LATEST"; exit 1; }
           [ -n "$entries" ] || { echo "::error::Nothing to release: ## [Unreleased] in CHANGELOG.md is empty"; exit 1; }
+          # Bot PRs carry earlier bot PRs' notes: stop when Unreleased repeats a released "- " line
+          repeated=$(awk '
+            /^## \[Unreleased\]/ { s = "Unreleased"; next }
+            match($0, /^## \[[0-9]+\.[0-9]+\.[0-9]+\]/) { s = substr($0, 5, RLENGTH - 5); next }
+            /^- / { if (s == "Unreleased") u[$0] = 1; else if (s != "" && ($0 in u) && !seen[$0]++) print "- " s ": " substr($0, 3) }
+          ' CHANGELOG.md)
+          if [ -n "$repeated" ]; then
+            printf ':warning: PR #%s was not released: ## [Unreleased] in CHANGELOG.md repeats notes of released versions. Remove them on %s, then retry: `gh workflow run release-bot-pr.yml --repo %s -f pr_number=%s -f dry_run=false`\n\n%s\n' \
+              "$PR_NUMBER" "$HEAD_REF" "$REPO" "$PR_NUMBER" "$repeated" >> "$GITHUB_STEP_SUMMARY"
+            echo "STOP=true" >> "$GITHUB_ENV"
+            exit 0
+          fi
           heading="## [$VERSION](https://github.com/$REPO/compare/$LATEST...$VERSION) ($(date -u +%F))"
           # "## [Unreleased]", a blank line, then the new heading right above the notes
           awk -v heading="$heading" '
@@ -231,7 +243,10 @@ jobs:
       - name: Tag the squash commit
         if: env.STOP != 'true' && env.DRY_RUN != 'true'
         run: |
-          gh api "repos/$REPO/git/refs" -f ref="refs/tags/$VERSION" -f sha="$SQUASH_SHA" --jq .ref
+          # Annotated, like the manual releases: a tag object "Release vX.Y.Z", then the ref to it
+          tag_sha=$(gh api "repos/$REPO/git/tags" -f tag="$VERSION" -f message="Release v$VERSION" \
+            -f object="$SQUASH_SHA" -f type=commit --jq .sha)
+          gh api "repos/$REPO/git/refs" -f ref="refs/tags/$VERSION" -f sha="$tag_sha" --jq .ref
 
       - name: Summary
         if: always()
