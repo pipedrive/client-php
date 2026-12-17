@@ -5,14 +5,17 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+## [21.0.0](https://github.com/pipedrive/client-php/compare/20.3.0...21.0.0) (2026-12-17)
 ### Added
-- Added the Deal product fields v2 API to manage the schema of deal products (products attached to deals):
+- Added the Deal product fields v2 API (`DealProductFieldsApi`) to manage the schema of deal products:
   - `GET /api/v2/dealProductFields` and `POST /api/v2/dealProductFields`
   - `GET /api/v2/dealProductFields/{field_code}`, `PATCH /api/v2/dealProductFields/{field_code}` and `DELETE /api/v2/dealProductFields/{field_code}`
   - `POST /api/v2/dealProductFields/{field_code}/options`, `PATCH /api/v2/dealProductFields/{field_code}/options` and `DELETE /api/v2/dealProductFields/{field_code}/options`
-- Documented deal product custom fields in the v2 Deal products API:
-  - `custom_fields` object in the request bodies of `POST /api/v2/deals/{id}/products`, `POST /api/v2/deals/{id}/products/bulk` and `PATCH /api/v2/deals/{id}/products/{product_attachment_id}` and in deal product responses
-  - `custom_fields` query parameter on `GET /api/v2/deals/{id}/products` and `GET /api/v2/deals/products`
+- Added the `custom_fields` object to the v2 deal product request bodies (`NewDealProductRequestBody`, `DealProductRequestBody`, `UpdateDealProductRequestBody`) and to the `BaseDealProduct` response model.
+- Added the optional `custom_fields` query parameter (max 15 keys) to `DealProductsApi::getDealProducts` and `DealProductsApi::getDealsProducts`.
+### Changed
+- BREAKING: renamed the v2 model `ProductFieldItemUiVisibility` to `DealProductFieldItemUiVisibility`. `ProductFieldItem::getUiVisibility()` now returns the renamed class.
 
 ## [20.3.0](https://github.com/pipedrive/client-php/compare/20.2.0...20.3.0) (2026-12-17)
 ### Added
