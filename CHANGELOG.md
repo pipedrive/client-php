@@ -6,6 +6,26 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+## [22.0.0](https://github.com/pipedrive/client-php/compare/21.0.0...22.0.0) (2026-12-17)
+### Added
+- Added the `STATUS_OPEN`, `STATUS_WON` and `STATUS_LOST` constants and `getStatusAllowableValues()` to `DealPostRequestBody` and `PatchDealRequestBody`.
+### Changed
+- BREAKING: request values that the API already rejected with a 400 now throw `\InvalidArgumentException` in the SDK, instead of an `ApiException` after the request:
+  - `status` of `DealPostRequestBody` and `PatchDealRequestBody` must be `open`, `won` or `lost`; `probability` must be 0-100, `title` 1-255 characters, `lost_reason` at most 255 characters
+  - `ActivityRequestBody`: `subject` 1-255 characters, `note` 1-100000, `public_description` at most 10000, `lead_id` exactly 36, `due_time` as `H:MM` or `HH:MM` (hour 0-23), `duration` as `H:MM`; `owner_id`, `deal_id`, `org_id`, `project_id`, `priority` and `outcome` at least 1
+  - `org_id` in `PostPersonRequestBody` and `UpdatePersonRequestBody`, and `owner_id` of `ActivitiesApi::getActivities`, at least 1
+  - `term` of the v2 search methods needs at least 1 character; `person_id` and `organization_id` of `searchDeals`, `searchLeads` and `searchProjects`, and `organization_id` of `searchPersons`, at least 1
+### Fixed
+- `ItemSearchApi::searchItemByField` no longer rejects a `term` longer than 100 characters.
+- Clarified parameter formats and limits in docblocks and docs (descriptions only):
+  - `updated_since` and `updated_until` of the deals, activities, persons, organizations and v1 notes list methods must be RFC3339 without fractional seconds, e.g. `2025-01-01T10:20:00Z`
+  - `archive_time`, `close_time`, `won_time` and `lost_time` of the deal request bodies use the same format
+  - `custom_fields` must be existing custom field keys; placeholders such as `none` are rejected; omitting it returns all
+  - `include_fields` accepts only the listed extra fields
+  - `status` of `getDeals` and `getArchivedDeals` lists its allowed values
+  - `type`, `due_time` and `duration` of `ActivityRequestBody` state their formats
+  - the `pinned_to_*_flag` fields of the v1 note request bodies take the number `1` or `0`
+
 ## [21.0.0](https://github.com/pipedrive/client-php/compare/20.3.0...21.0.0) (2026-12-17)
 ### Added
 - Added the Deal product fields v2 API (`DealProductFieldsApi`) to manage the schema of deal products:

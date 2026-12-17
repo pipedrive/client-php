@@ -327,6 +327,66 @@ class ActivityRequestBody implements ModelInterface, ArrayAccess, JsonSerializab
     {
         $invalidProperties = [];
 
+        if (!is_null($this->container['subject']) && (mb_strlen($this->container['subject']) > 255)) {
+            $invalidProperties[] = "invalid value for 'subject', the character length must be smaller than or equal to 255.";
+        }
+
+        if (!is_null($this->container['subject']) && (mb_strlen($this->container['subject']) < 1)) {
+            $invalidProperties[] = "invalid value for 'subject', the character length must be bigger than or equal to 1.";
+        }
+
+        if (!is_null($this->container['owner_id']) && ($this->container['owner_id'] < 1)) {
+            $invalidProperties[] = "invalid value for 'owner_id', must be bigger than or equal to 1.";
+        }
+
+        if (!is_null($this->container['deal_id']) && ($this->container['deal_id'] < 1)) {
+            $invalidProperties[] = "invalid value for 'deal_id', must be bigger than or equal to 1.";
+        }
+
+        if (!is_null($this->container['lead_id']) && (mb_strlen($this->container['lead_id']) > 36)) {
+            $invalidProperties[] = "invalid value for 'lead_id', the character length must be smaller than or equal to 36.";
+        }
+
+        if (!is_null($this->container['lead_id']) && (mb_strlen($this->container['lead_id']) < 36)) {
+            $invalidProperties[] = "invalid value for 'lead_id', the character length must be bigger than or equal to 36.";
+        }
+
+        if (!is_null($this->container['org_id']) && ($this->container['org_id'] < 1)) {
+            $invalidProperties[] = "invalid value for 'org_id', must be bigger than or equal to 1.";
+        }
+
+        if (!is_null($this->container['project_id']) && ($this->container['project_id'] < 1)) {
+            $invalidProperties[] = "invalid value for 'project_id', must be bigger than or equal to 1.";
+        }
+
+        if (!is_null($this->container['due_time']) && !preg_match("/^(([01]?[0-9]|2[0-3]):[0-5][0-9])?$/", $this->container['due_time'])) {
+            $invalidProperties[] = "invalid value for 'due_time', must be conform to the pattern /^(([01]?[0-9]|2[0-3]):[0-5][0-9])?$/.";
+        }
+
+        if (!is_null($this->container['duration']) && !preg_match("/^([0-9]{1,4}:[0-5][0-9])?$/", $this->container['duration'])) {
+            $invalidProperties[] = "invalid value for 'duration', must be conform to the pattern /^([0-9]{1,4}:[0-5][0-9])?$/.";
+        }
+
+        if (!is_null($this->container['public_description']) && (mb_strlen($this->container['public_description']) > 10000)) {
+            $invalidProperties[] = "invalid value for 'public_description', the character length must be smaller than or equal to 10000.";
+        }
+
+        if (!is_null($this->container['priority']) && ($this->container['priority'] < 1)) {
+            $invalidProperties[] = "invalid value for 'priority', must be bigger than or equal to 1.";
+        }
+
+        if (!is_null($this->container['outcome']) && ($this->container['outcome'] < 1)) {
+            $invalidProperties[] = "invalid value for 'outcome', must be bigger than or equal to 1.";
+        }
+
+        if (!is_null($this->container['note']) && (mb_strlen($this->container['note']) > 100000)) {
+            $invalidProperties[] = "invalid value for 'note', the character length must be smaller than or equal to 100000.";
+        }
+
+        if (!is_null($this->container['note']) && (mb_strlen($this->container['note']) < 1)) {
+            $invalidProperties[] = "invalid value for 'note', the character length must be bigger than or equal to 1.";
+        }
+
         return $invalidProperties;
     }
 
@@ -361,6 +421,13 @@ class ActivityRequestBody implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function setSubject($subject): self
     {
+        if (!is_null($subject) && (mb_strlen($subject) > 255)) {
+            throw new \InvalidArgumentException('invalid length for $subject when calling ActivityRequestBody., must be smaller than or equal to 255.');
+        }
+        if (!is_null($subject) && (mb_strlen($subject) < 1)) {
+            throw new \InvalidArgumentException('invalid length for $subject when calling ActivityRequestBody., must be bigger than or equal to 1.');
+        }
+
         $this->container['subject'] = $subject;
 
         return $this;
@@ -379,7 +446,7 @@ class ActivityRequestBody implements ModelInterface, ArrayAccess, JsonSerializab
     /**
      * Sets type
      *
-     * @param string|null $type The type of the activity
+     * @param string|null $type The type of the activity. Must be the `key_string` of an existing activity type (for example `call` or `meeting`), not its display name. Activity types and their `key_string` values are returned by `GET /v1/activityTypes`.
      *
      * @return self
      */
@@ -409,6 +476,11 @@ class ActivityRequestBody implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function setOwnerId($owner_id): self
     {
+
+        if (!is_null($owner_id) && ($owner_id < 1)) {
+            throw new \InvalidArgumentException('invalid value for $owner_id when calling ActivityRequestBody., must be bigger than or equal to 1.');
+        }
+
         $this->container['owner_id'] = $owner_id;
 
         return $this;
@@ -433,6 +505,11 @@ class ActivityRequestBody implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function setDealId($deal_id): self
     {
+
+        if (!is_null($deal_id) && ($deal_id < 1)) {
+            throw new \InvalidArgumentException('invalid value for $deal_id when calling ActivityRequestBody., must be bigger than or equal to 1.');
+        }
+
         $this->container['deal_id'] = $deal_id;
 
         return $this;
@@ -457,6 +534,13 @@ class ActivityRequestBody implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function setLeadId($lead_id): self
     {
+        if (!is_null($lead_id) && (mb_strlen($lead_id) > 36)) {
+            throw new \InvalidArgumentException('invalid length for $lead_id when calling ActivityRequestBody., must be smaller than or equal to 36.');
+        }
+        if (!is_null($lead_id) && (mb_strlen($lead_id) < 36)) {
+            throw new \InvalidArgumentException('invalid length for $lead_id when calling ActivityRequestBody., must be bigger than or equal to 36.');
+        }
+
         $this->container['lead_id'] = $lead_id;
 
         return $this;
@@ -481,6 +565,11 @@ class ActivityRequestBody implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function setOrgId($org_id): self
     {
+
+        if (!is_null($org_id) && ($org_id < 1)) {
+            throw new \InvalidArgumentException('invalid value for $org_id when calling ActivityRequestBody., must be bigger than or equal to 1.');
+        }
+
         $this->container['org_id'] = $org_id;
 
         return $this;
@@ -505,6 +594,11 @@ class ActivityRequestBody implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function setProjectId($project_id): self
     {
+
+        if (!is_null($project_id) && ($project_id < 1)) {
+            throw new \InvalidArgumentException('invalid value for $project_id when calling ActivityRequestBody., must be bigger than or equal to 1.');
+        }
+
         $this->container['project_id'] = $project_id;
 
         return $this;
@@ -547,12 +641,17 @@ class ActivityRequestBody implements ModelInterface, ArrayAccess, JsonSerializab
     /**
      * Sets due_time
      *
-     * @param string|null $due_time The due time of the activity
+     * @param string|null $due_time The due time of the activity, in H:MM or HH:MM format (24-hour), for example 09:30.
      *
      * @return self
      */
     public function setDueTime($due_time): self
     {
+
+        if (!is_null($due_time) && (!preg_match("/^(([01]?[0-9]|2[0-3]):[0-5][0-9])?$/", $due_time))) {
+            throw new \InvalidArgumentException("invalid value for $due_time when calling ActivityRequestBody., must conform to the pattern /^(([01]?[0-9]|2[0-3]):[0-5][0-9])?$/.");
+        }
+
         $this->container['due_time'] = $due_time;
 
         return $this;
@@ -571,12 +670,17 @@ class ActivityRequestBody implements ModelInterface, ArrayAccess, JsonSerializab
     /**
      * Sets duration
      *
-     * @param string|null $duration The duration of the activity
+     * @param string|null $duration The duration of the activity, in H:MM format, for example 1:30.
      *
      * @return self
      */
     public function setDuration($duration): self
     {
+
+        if (!is_null($duration) && (!preg_match("/^([0-9]{1,4}:[0-5][0-9])?$/", $duration))) {
+            throw new \InvalidArgumentException("invalid value for $duration when calling ActivityRequestBody., must conform to the pattern /^([0-9]{1,4}:[0-5][0-9])?$/.");
+        }
+
         $this->container['duration'] = $duration;
 
         return $this;
@@ -721,6 +825,10 @@ class ActivityRequestBody implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function setPublicDescription($public_description): self
     {
+        if (!is_null($public_description) && (mb_strlen($public_description) > 10000)) {
+            throw new \InvalidArgumentException('invalid length for $public_description when calling ActivityRequestBody., must be smaller than or equal to 10000.');
+        }
+
         $this->container['public_description'] = $public_description;
 
         return $this;
@@ -745,6 +853,11 @@ class ActivityRequestBody implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function setPriority($priority): self
     {
+
+        if (!is_null($priority) && ($priority < 1)) {
+            throw new \InvalidArgumentException('invalid value for $priority when calling ActivityRequestBody., must be bigger than or equal to 1.');
+        }
+
         $this->container['priority'] = $priority;
 
         return $this;
@@ -769,6 +882,11 @@ class ActivityRequestBody implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function setOutcome($outcome): self
     {
+
+        if (!is_null($outcome) && ($outcome < 1)) {
+            throw new \InvalidArgumentException('invalid value for $outcome when calling ActivityRequestBody., must be bigger than or equal to 1.');
+        }
+
         $this->container['outcome'] = $outcome;
 
         return $this;
@@ -793,6 +911,13 @@ class ActivityRequestBody implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function setNote($note): self
     {
+        if (!is_null($note) && (mb_strlen($note) > 100000)) {
+            throw new \InvalidArgumentException('invalid length for $note when calling ActivityRequestBody., must be smaller than or equal to 100000.');
+        }
+        if (!is_null($note) && (mb_strlen($note) < 1)) {
+            throw new \InvalidArgumentException('invalid length for $note when calling ActivityRequestBody., must be bigger than or equal to 1.');
+        }
+
         $this->container['note'] = $note;
 
         return $this;

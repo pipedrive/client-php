@@ -5,15 +5,15 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **subject** | **string** | The subject of the activity | [optional]
-**type** | **string** | The type of the activity | [optional]
+**type** | **string** | The type of the activity. Must be the &#x60;key_string&#x60; of an existing activity type (for example &#x60;call&#x60; or &#x60;meeting&#x60;), not its display name. Activity types and their &#x60;key_string&#x60; values are returned by &#x60;GET /v1/activityTypes&#x60;. | [optional]
 **owner_id** | **int** | The ID of the user who owns the activity | [optional]
 **deal_id** | **int** | The ID of the deal linked to the activity | [optional]
 **lead_id** | **string** | The ID of the lead linked to the activity | [optional]
 **org_id** | **int** | The ID of the organization linked to the activity | [optional]
 **project_id** | **int** | The ID of the project linked to the activity | [optional]
 **due_date** | **string** | The due date of the activity | [optional]
-**due_time** | **string** | The due time of the activity | [optional]
-**duration** | **string** | The duration of the activity | [optional]
+**due_time** | **string** | The due time of the activity, in H:MM or HH:MM format (24-hour), for example 09:30. | [optional]
+**duration** | **string** | The duration of the activity, in H:MM format, for example 1:30. | [optional]
 **busy** | **bool** | Whether the activity marks the assignee as busy or not in their calendar | [optional]
 **done** | **bool** | Whether the activity is marked as done or not | [optional]
 **location** | [**\Pipedrive\versions\v2\Model\ActivityRequestBodyLocation**](ActivityRequestBodyLocation.md) |  | [optional]

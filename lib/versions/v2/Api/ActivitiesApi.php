@@ -717,13 +717,13 @@ class ActivitiesApi
      * @param  string|null $lead_id If supplied, only activities linked to the specified lead are returned. If filter_id is provided, this is ignored. (optional)
      * @param  int|null $person_id If supplied, only activities whose primary participant is the given person are returned. If filter_id is provided, this is ignored. (optional)
      * @param  int|null $org_id If supplied, only activities linked to the specified organization are returned. If filter_id is provided, this is ignored. (optional)
-     * @param  bool|null $done If supplied, only activities with specified &#39;done&#39; flag value are returned (optional)
-     * @param  string|null $updated_since If set, only activities with an &#x60;update_time&#x60; later than or equal to this time are returned. In RFC3339 format, e.g. 2025-01-01T10:20:00Z. (optional)
-     * @param  string|null $updated_until If set, only activities with an &#x60;update_time&#x60; earlier than this time are returned. In RFC3339 format, e.g. 2025-01-01T10:20:00Z. (optional)
+     * @param  bool|null $done If supplied, only activities with the specified &#x60;done&#x60; flag value are returned. Use &#x60;true&#x60; or &#x60;false&#x60;. (optional)
+     * @param  string|null $updated_since If set, only activities with an &#x60;update_time&#x60; later than or equal to this time are returned. In RFC3339 format without fractional seconds, e.g. 2025-01-01T10:20:00Z. (optional)
+     * @param  string|null $updated_until If set, only activities with an &#x60;update_time&#x60; earlier than this time are returned. In RFC3339 format without fractional seconds, e.g. 2025-01-01T10:20:00Z. (optional)
      * @param  string|'id' $sort_by The field to sort by. Supported fields: &#x60;id&#x60;, &#x60;update_time&#x60;, &#x60;add_time&#x60;, &#x60;due_date&#x60;. (optional, default to 'id')
      * @param  string|'asc' $sort_direction The sorting direction. Supported values: &#x60;asc&#x60;, &#x60;desc&#x60;. (optional, default to 'asc')
-     * @param  string[]|null $include_fields Optional comma separated string array of additional fields to include (optional)
-     * @param  string[]|null $custom_fields Optional comma separated string array of custom fields keys to include. If you are only interested in a particular set of custom fields, please use this parameter for faster results and smaller response.&lt;br/&gt;A maximum of 15 keys is allowed. (optional)
+     * @param  string[]|null $include_fields Optional comma separated string array of additional fields to include. Only the values listed here are accepted. Regular fields are always returned, so don&#39;t list them here. (optional)
+     * @param  string[]|null $custom_fields Optional comma separated string array of custom field keys to include in the response. Each value must be the key (&#x60;field_code&#x60;) of an existing custom field of this entity. Placeholder values such as &#x60;x&#x60;, &#x60;none&#x60; or &#x60;__none__&#x60; are rejected. If omitted, all custom fields are returned. If you are only interested in a particular set of custom fields, please use this parameter for faster results and smaller response.&lt;br/&gt;A maximum of 15 keys is allowed. (optional)
      * @param  bool|null $include_option_labels When provided with a &#39;true&#39; value, single option and multiple option custom fields values contain objects in the form of &#39;{ id: number, label: string }&#39; instead of plain id (optional)
      * @param  int|null $limit For pagination, the limit of entries to be returned. If not provided, 100 items will be returned. Please note that a maximum value of 500 is allowed. (optional)
      * @param  string|null $cursor For pagination, the marker (an opaque string value) representing the first item on the next page (optional)
@@ -750,13 +750,13 @@ class ActivitiesApi
      * @param  string|null $lead_id If supplied, only activities linked to the specified lead are returned. If filter_id is provided, this is ignored. (optional)
      * @param  int|null $person_id If supplied, only activities whose primary participant is the given person are returned. If filter_id is provided, this is ignored. (optional)
      * @param  int|null $org_id If supplied, only activities linked to the specified organization are returned. If filter_id is provided, this is ignored. (optional)
-     * @param  bool|null $done If supplied, only activities with specified &#39;done&#39; flag value are returned (optional)
-     * @param  string|null $updated_since If set, only activities with an &#x60;update_time&#x60; later than or equal to this time are returned. In RFC3339 format, e.g. 2025-01-01T10:20:00Z. (optional)
-     * @param  string|null $updated_until If set, only activities with an &#x60;update_time&#x60; earlier than this time are returned. In RFC3339 format, e.g. 2025-01-01T10:20:00Z. (optional)
+     * @param  bool|null $done If supplied, only activities with the specified &#x60;done&#x60; flag value are returned. Use &#x60;true&#x60; or &#x60;false&#x60;. (optional)
+     * @param  string|null $updated_since If set, only activities with an &#x60;update_time&#x60; later than or equal to this time are returned. In RFC3339 format without fractional seconds, e.g. 2025-01-01T10:20:00Z. (optional)
+     * @param  string|null $updated_until If set, only activities with an &#x60;update_time&#x60; earlier than this time are returned. In RFC3339 format without fractional seconds, e.g. 2025-01-01T10:20:00Z. (optional)
      * @param  string|'id' $sort_by The field to sort by. Supported fields: &#x60;id&#x60;, &#x60;update_time&#x60;, &#x60;add_time&#x60;, &#x60;due_date&#x60;. (optional, default to 'id')
      * @param  string|'asc' $sort_direction The sorting direction. Supported values: &#x60;asc&#x60;, &#x60;desc&#x60;. (optional, default to 'asc')
-     * @param  string[]|null $include_fields Optional comma separated string array of additional fields to include (optional)
-     * @param  string[]|null $custom_fields Optional comma separated string array of custom fields keys to include. If you are only interested in a particular set of custom fields, please use this parameter for faster results and smaller response.&lt;br/&gt;A maximum of 15 keys is allowed. (optional)
+     * @param  string[]|null $include_fields Optional comma separated string array of additional fields to include. Only the values listed here are accepted. Regular fields are always returned, so don&#39;t list them here. (optional)
+     * @param  string[]|null $custom_fields Optional comma separated string array of custom field keys to include in the response. Each value must be the key (&#x60;field_code&#x60;) of an existing custom field of this entity. Placeholder values such as &#x60;x&#x60;, &#x60;none&#x60; or &#x60;__none__&#x60; are rejected. If omitted, all custom fields are returned. If you are only interested in a particular set of custom fields, please use this parameter for faster results and smaller response.&lt;br/&gt;A maximum of 15 keys is allowed. (optional)
      * @param  bool|null $include_option_labels When provided with a &#39;true&#39; value, single option and multiple option custom fields values contain objects in the form of &#39;{ id: number, label: string }&#39; instead of plain id (optional)
      * @param  int|null $limit For pagination, the limit of entries to be returned. If not provided, 100 items will be returned. Please note that a maximum value of 500 is allowed. (optional)
      * @param  string|null $cursor For pagination, the marker (an opaque string value) representing the first item on the next page (optional)
@@ -867,13 +867,13 @@ class ActivitiesApi
      * @param  string|null $lead_id If supplied, only activities linked to the specified lead are returned. If filter_id is provided, this is ignored. (optional)
      * @param  int|null $person_id If supplied, only activities whose primary participant is the given person are returned. If filter_id is provided, this is ignored. (optional)
      * @param  int|null $org_id If supplied, only activities linked to the specified organization are returned. If filter_id is provided, this is ignored. (optional)
-     * @param  bool|null $done If supplied, only activities with specified &#39;done&#39; flag value are returned (optional)
-     * @param  string|null $updated_since If set, only activities with an &#x60;update_time&#x60; later than or equal to this time are returned. In RFC3339 format, e.g. 2025-01-01T10:20:00Z. (optional)
-     * @param  string|null $updated_until If set, only activities with an &#x60;update_time&#x60; earlier than this time are returned. In RFC3339 format, e.g. 2025-01-01T10:20:00Z. (optional)
+     * @param  bool|null $done If supplied, only activities with the specified &#x60;done&#x60; flag value are returned. Use &#x60;true&#x60; or &#x60;false&#x60;. (optional)
+     * @param  string|null $updated_since If set, only activities with an &#x60;update_time&#x60; later than or equal to this time are returned. In RFC3339 format without fractional seconds, e.g. 2025-01-01T10:20:00Z. (optional)
+     * @param  string|null $updated_until If set, only activities with an &#x60;update_time&#x60; earlier than this time are returned. In RFC3339 format without fractional seconds, e.g. 2025-01-01T10:20:00Z. (optional)
      * @param  string|'id' $sort_by The field to sort by. Supported fields: &#x60;id&#x60;, &#x60;update_time&#x60;, &#x60;add_time&#x60;, &#x60;due_date&#x60;. (optional, default to 'id')
      * @param  string|'asc' $sort_direction The sorting direction. Supported values: &#x60;asc&#x60;, &#x60;desc&#x60;. (optional, default to 'asc')
-     * @param  string[]|null $include_fields Optional comma separated string array of additional fields to include (optional)
-     * @param  string[]|null $custom_fields Optional comma separated string array of custom fields keys to include. If you are only interested in a particular set of custom fields, please use this parameter for faster results and smaller response.&lt;br/&gt;A maximum of 15 keys is allowed. (optional)
+     * @param  string[]|null $include_fields Optional comma separated string array of additional fields to include. Only the values listed here are accepted. Regular fields are always returned, so don&#39;t list them here. (optional)
+     * @param  string[]|null $custom_fields Optional comma separated string array of custom field keys to include in the response. Each value must be the key (&#x60;field_code&#x60;) of an existing custom field of this entity. Placeholder values such as &#x60;x&#x60;, &#x60;none&#x60; or &#x60;__none__&#x60; are rejected. If omitted, all custom fields are returned. If you are only interested in a particular set of custom fields, please use this parameter for faster results and smaller response.&lt;br/&gt;A maximum of 15 keys is allowed. (optional)
      * @param  bool|null $include_option_labels When provided with a &#39;true&#39; value, single option and multiple option custom fields values contain objects in the form of &#39;{ id: number, label: string }&#39; instead of plain id (optional)
      * @param  int|null $limit For pagination, the limit of entries to be returned. If not provided, 100 items will be returned. Please note that a maximum value of 500 is allowed. (optional)
      * @param  string|null $cursor For pagination, the marker (an opaque string value) representing the first item on the next page (optional)
@@ -903,13 +903,13 @@ class ActivitiesApi
      * @param  string|null $lead_id If supplied, only activities linked to the specified lead are returned. If filter_id is provided, this is ignored. (optional)
      * @param  int|null $person_id If supplied, only activities whose primary participant is the given person are returned. If filter_id is provided, this is ignored. (optional)
      * @param  int|null $org_id If supplied, only activities linked to the specified organization are returned. If filter_id is provided, this is ignored. (optional)
-     * @param  bool|null $done If supplied, only activities with specified &#39;done&#39; flag value are returned (optional)
-     * @param  string|null $updated_since If set, only activities with an &#x60;update_time&#x60; later than or equal to this time are returned. In RFC3339 format, e.g. 2025-01-01T10:20:00Z. (optional)
-     * @param  string|null $updated_until If set, only activities with an &#x60;update_time&#x60; earlier than this time are returned. In RFC3339 format, e.g. 2025-01-01T10:20:00Z. (optional)
+     * @param  bool|null $done If supplied, only activities with the specified &#x60;done&#x60; flag value are returned. Use &#x60;true&#x60; or &#x60;false&#x60;. (optional)
+     * @param  string|null $updated_since If set, only activities with an &#x60;update_time&#x60; later than or equal to this time are returned. In RFC3339 format without fractional seconds, e.g. 2025-01-01T10:20:00Z. (optional)
+     * @param  string|null $updated_until If set, only activities with an &#x60;update_time&#x60; earlier than this time are returned. In RFC3339 format without fractional seconds, e.g. 2025-01-01T10:20:00Z. (optional)
      * @param  string|'id' $sort_by The field to sort by. Supported fields: &#x60;id&#x60;, &#x60;update_time&#x60;, &#x60;add_time&#x60;, &#x60;due_date&#x60;. (optional, default to 'id')
      * @param  string|'asc' $sort_direction The sorting direction. Supported values: &#x60;asc&#x60;, &#x60;desc&#x60;. (optional, default to 'asc')
-     * @param  string[]|null $include_fields Optional comma separated string array of additional fields to include (optional)
-     * @param  string[]|null $custom_fields Optional comma separated string array of custom fields keys to include. If you are only interested in a particular set of custom fields, please use this parameter for faster results and smaller response.&lt;br/&gt;A maximum of 15 keys is allowed. (optional)
+     * @param  string[]|null $include_fields Optional comma separated string array of additional fields to include. Only the values listed here are accepted. Regular fields are always returned, so don&#39;t list them here. (optional)
+     * @param  string[]|null $custom_fields Optional comma separated string array of custom field keys to include in the response. Each value must be the key (&#x60;field_code&#x60;) of an existing custom field of this entity. Placeholder values such as &#x60;x&#x60;, &#x60;none&#x60; or &#x60;__none__&#x60; are rejected. If omitted, all custom fields are returned. If you are only interested in a particular set of custom fields, please use this parameter for faster results and smaller response.&lt;br/&gt;A maximum of 15 keys is allowed. (optional)
      * @param  bool|null $include_option_labels When provided with a &#39;true&#39; value, single option and multiple option custom fields values contain objects in the form of &#39;{ id: number, label: string }&#39; instead of plain id (optional)
      * @param  int|null $limit For pagination, the limit of entries to be returned. If not provided, 100 items will be returned. Please note that a maximum value of 500 is allowed. (optional)
      * @param  string|null $cursor For pagination, the marker (an opaque string value) representing the first item on the next page (optional)
@@ -966,13 +966,13 @@ class ActivitiesApi
      * @param  string|null $lead_id If supplied, only activities linked to the specified lead are returned. If filter_id is provided, this is ignored. (optional)
      * @param  int|null $person_id If supplied, only activities whose primary participant is the given person are returned. If filter_id is provided, this is ignored. (optional)
      * @param  int|null $org_id If supplied, only activities linked to the specified organization are returned. If filter_id is provided, this is ignored. (optional)
-     * @param  bool|null $done If supplied, only activities with specified &#39;done&#39; flag value are returned (optional)
-     * @param  string|null $updated_since If set, only activities with an &#x60;update_time&#x60; later than or equal to this time are returned. In RFC3339 format, e.g. 2025-01-01T10:20:00Z. (optional)
-     * @param  string|null $updated_until If set, only activities with an &#x60;update_time&#x60; earlier than this time are returned. In RFC3339 format, e.g. 2025-01-01T10:20:00Z. (optional)
+     * @param  bool|null $done If supplied, only activities with the specified &#x60;done&#x60; flag value are returned. Use &#x60;true&#x60; or &#x60;false&#x60;. (optional)
+     * @param  string|null $updated_since If set, only activities with an &#x60;update_time&#x60; later than or equal to this time are returned. In RFC3339 format without fractional seconds, e.g. 2025-01-01T10:20:00Z. (optional)
+     * @param  string|null $updated_until If set, only activities with an &#x60;update_time&#x60; earlier than this time are returned. In RFC3339 format without fractional seconds, e.g. 2025-01-01T10:20:00Z. (optional)
      * @param  string|'id' $sort_by The field to sort by. Supported fields: &#x60;id&#x60;, &#x60;update_time&#x60;, &#x60;add_time&#x60;, &#x60;due_date&#x60;. (optional, default to 'id')
      * @param  string|'asc' $sort_direction The sorting direction. Supported values: &#x60;asc&#x60;, &#x60;desc&#x60;. (optional, default to 'asc')
-     * @param  string[]|null $include_fields Optional comma separated string array of additional fields to include (optional)
-     * @param  string[]|null $custom_fields Optional comma separated string array of custom fields keys to include. If you are only interested in a particular set of custom fields, please use this parameter for faster results and smaller response.&lt;br/&gt;A maximum of 15 keys is allowed. (optional)
+     * @param  string[]|null $include_fields Optional comma separated string array of additional fields to include. Only the values listed here are accepted. Regular fields are always returned, so don&#39;t list them here. (optional)
+     * @param  string[]|null $custom_fields Optional comma separated string array of custom field keys to include in the response. Each value must be the key (&#x60;field_code&#x60;) of an existing custom field of this entity. Placeholder values such as &#x60;x&#x60;, &#x60;none&#x60; or &#x60;__none__&#x60; are rejected. If omitted, all custom fields are returned. If you are only interested in a particular set of custom fields, please use this parameter for faster results and smaller response.&lt;br/&gt;A maximum of 15 keys is allowed. (optional)
      * @param  bool|null $include_option_labels When provided with a &#39;true&#39; value, single option and multiple option custom fields values contain objects in the form of &#39;{ id: number, label: string }&#39; instead of plain id (optional)
      * @param  int|null $limit For pagination, the limit of entries to be returned. If not provided, 100 items will be returned. Please note that a maximum value of 500 is allowed. (optional)
      * @param  string|null $cursor For pagination, the marker (an opaque string value) representing the first item on the next page (optional)
@@ -984,6 +984,10 @@ class ActivitiesApi
     {
         if ($ids !== null && count($ids) > 100) {
             throw new \InvalidArgumentException('invalid value for "$ids" when calling ActivitiesApi.getActivities, number of items must be less than or equal to 100.');
+        }
+
+        if ($owner_id !== null && $owner_id < 1) {
+            throw new \InvalidArgumentException('invalid value for "$owner_id" when calling ActivitiesApi.getActivities, must be bigger than or equal to 1.');
         }
 
 
@@ -1224,8 +1228,8 @@ class ActivitiesApi
      * Get details of an activity
      *
      * @param  int $id The ID of the activity (required)
-     * @param  string[]|null $include_fields Optional comma separated string array of additional fields to include (optional)
-     * @param  string[]|null $custom_fields Optional comma separated string array of custom fields keys to include. If you are only interested in a particular set of custom fields, please use this parameter for faster results and smaller response.&lt;br/&gt;A maximum of 15 keys is allowed. (optional)
+     * @param  string[]|null $include_fields Optional comma separated string array of additional fields to include. Only the values listed here are accepted. Regular fields are always returned, so don&#39;t list them here. (optional)
+     * @param  string[]|null $custom_fields Optional comma separated string array of custom field keys to include in the response. Each value must be the key (&#x60;field_code&#x60;) of an existing custom field of this entity. Placeholder values such as &#x60;x&#x60;, &#x60;none&#x60; or &#x60;__none__&#x60; are rejected. If omitted, all custom fields are returned. If you are only interested in a particular set of custom fields, please use this parameter for faster results and smaller response.&lt;br/&gt;A maximum of 15 keys is allowed. (optional)
      * @param  bool|null $include_option_labels When provided with a &#39;true&#39; value, single option and multiple option custom fields values contain objects in the form of &#39;{ id: number, label: string }&#39; instead of plain id (optional)
      *
      * @throws ApiException on non-2xx response
@@ -1244,8 +1248,8 @@ class ActivitiesApi
      * Get details of an activity
      *
      * @param  int $id The ID of the activity (required)
-     * @param  string[]|null $include_fields Optional comma separated string array of additional fields to include (optional)
-     * @param  string[]|null $custom_fields Optional comma separated string array of custom fields keys to include. If you are only interested in a particular set of custom fields, please use this parameter for faster results and smaller response.&lt;br/&gt;A maximum of 15 keys is allowed. (optional)
+     * @param  string[]|null $include_fields Optional comma separated string array of additional fields to include. Only the values listed here are accepted. Regular fields are always returned, so don&#39;t list them here. (optional)
+     * @param  string[]|null $custom_fields Optional comma separated string array of custom field keys to include in the response. Each value must be the key (&#x60;field_code&#x60;) of an existing custom field of this entity. Placeholder values such as &#x60;x&#x60;, &#x60;none&#x60; or &#x60;__none__&#x60; are rejected. If omitted, all custom fields are returned. If you are only interested in a particular set of custom fields, please use this parameter for faster results and smaller response.&lt;br/&gt;A maximum of 15 keys is allowed. (optional)
      * @param  bool|null $include_option_labels When provided with a &#39;true&#39; value, single option and multiple option custom fields values contain objects in the form of &#39;{ id: number, label: string }&#39; instead of plain id (optional)
      *
      * @throws ApiException on non-2xx response
@@ -1348,8 +1352,8 @@ class ActivitiesApi
      * Get details of an activity
      *
      * @param  int $id The ID of the activity (required)
-     * @param  string[]|null $include_fields Optional comma separated string array of additional fields to include (optional)
-     * @param  string[]|null $custom_fields Optional comma separated string array of custom fields keys to include. If you are only interested in a particular set of custom fields, please use this parameter for faster results and smaller response.&lt;br/&gt;A maximum of 15 keys is allowed. (optional)
+     * @param  string[]|null $include_fields Optional comma separated string array of additional fields to include. Only the values listed here are accepted. Regular fields are always returned, so don&#39;t list them here. (optional)
+     * @param  string[]|null $custom_fields Optional comma separated string array of custom field keys to include in the response. Each value must be the key (&#x60;field_code&#x60;) of an existing custom field of this entity. Placeholder values such as &#x60;x&#x60;, &#x60;none&#x60; or &#x60;__none__&#x60; are rejected. If omitted, all custom fields are returned. If you are only interested in a particular set of custom fields, please use this parameter for faster results and smaller response.&lt;br/&gt;A maximum of 15 keys is allowed. (optional)
      * @param  bool|null $include_option_labels When provided with a &#39;true&#39; value, single option and multiple option custom fields values contain objects in the form of &#39;{ id: number, label: string }&#39; instead of plain id (optional)
      *
      * @throws InvalidArgumentException|OAuthProviderException
@@ -1371,8 +1375,8 @@ class ActivitiesApi
      * Get details of an activity
      *
      * @param  int $id The ID of the activity (required)
-     * @param  string[]|null $include_fields Optional comma separated string array of additional fields to include (optional)
-     * @param  string[]|null $custom_fields Optional comma separated string array of custom fields keys to include. If you are only interested in a particular set of custom fields, please use this parameter for faster results and smaller response.&lt;br/&gt;A maximum of 15 keys is allowed. (optional)
+     * @param  string[]|null $include_fields Optional comma separated string array of additional fields to include. Only the values listed here are accepted. Regular fields are always returned, so don&#39;t list them here. (optional)
+     * @param  string[]|null $custom_fields Optional comma separated string array of custom field keys to include in the response. Each value must be the key (&#x60;field_code&#x60;) of an existing custom field of this entity. Placeholder values such as &#x60;x&#x60;, &#x60;none&#x60; or &#x60;__none__&#x60; are rejected. If omitted, all custom fields are returned. If you are only interested in a particular set of custom fields, please use this parameter for faster results and smaller response.&lt;br/&gt;A maximum of 15 keys is allowed. (optional)
      * @param  bool|null $include_option_labels When provided with a &#39;true&#39; value, single option and multiple option custom fields values contain objects in the form of &#39;{ id: number, label: string }&#39; instead of plain id (optional)
      *
      * @throws InvalidArgumentException|OAuthProviderException
@@ -1421,8 +1425,8 @@ class ActivitiesApi
      * Create request for operation 'getActivity'
      *
      * @param  int $id The ID of the activity (required)
-     * @param  string[]|null $include_fields Optional comma separated string array of additional fields to include (optional)
-     * @param  string[]|null $custom_fields Optional comma separated string array of custom fields keys to include. If you are only interested in a particular set of custom fields, please use this parameter for faster results and smaller response.&lt;br/&gt;A maximum of 15 keys is allowed. (optional)
+     * @param  string[]|null $include_fields Optional comma separated string array of additional fields to include. Only the values listed here are accepted. Regular fields are always returned, so don&#39;t list them here. (optional)
+     * @param  string[]|null $custom_fields Optional comma separated string array of custom field keys to include in the response. Each value must be the key (&#x60;field_code&#x60;) of an existing custom field of this entity. Placeholder values such as &#x60;x&#x60;, &#x60;none&#x60; or &#x60;__none__&#x60; are rejected. If omitted, all custom fields are returned. If you are only interested in a particular set of custom fields, please use this parameter for faster results and smaller response.&lt;br/&gt;A maximum of 15 keys is allowed. (optional)
      * @param  bool|null $include_option_labels When provided with a &#39;true&#39; value, single option and multiple option custom fields values contain objects in the form of &#39;{ id: number, label: string }&#39; instead of plain id (optional)
      *
      * @throws InvalidArgumentException|OAuthProviderException

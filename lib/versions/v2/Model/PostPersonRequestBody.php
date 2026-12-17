@@ -380,6 +380,10 @@ class PostPersonRequestBody implements ModelInterface, ArrayAccess, JsonSerializ
     {
         $invalidProperties = [];
 
+        if (!is_null($this->container['org_id']) && ($this->container['org_id'] < 1)) {
+            $invalidProperties[] = "invalid value for 'org_id', must be bigger than or equal to 1.";
+        }
+
         $allowedValues = $this->getMarketingStatusAllowableValues();
         if (!is_null($this->container['marketing_status']) && !in_array($this->container['marketing_status'], $allowedValues, true)) {
             $invalidProperties[] = sprintf(
@@ -537,6 +541,11 @@ class PostPersonRequestBody implements ModelInterface, ArrayAccess, JsonSerializ
      */
     public function setOrgId($org_id): self
     {
+
+        if (!is_null($org_id) && ($org_id < 1)) {
+            throw new \InvalidArgumentException('invalid value for $org_id when calling PostPersonRequestBody., must be bigger than or equal to 1.');
+        }
+
         $this->container['org_id'] = $org_id;
 
         return $this;
