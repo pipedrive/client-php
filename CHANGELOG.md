@@ -6,6 +6,10 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+## [20.1.0](https://github.com/pipedrive/client-php/compare/20.0.0...20.1.0) (2026-12-17)
+### Changed
+- Changed the type of `probability` from `float` to `int` in the v2 models `Deal`, `DealItem`, `DealPostRequestBody` and `PatchDealRequestBody`. Responses now deserialize `probability` as an integer, and the setter docblocks document `int|null`.
+
 ## [20.0.0](https://github.com/pipedrive/client-php/compare/19.4.0...20.0.0) (2026-12-17)
 ### Added
 - Documented activity custom fields in the v2 Activities API:

@@ -77,7 +77,7 @@ class DealPostRequestBody implements ModelInterface, ArrayAccess, JsonSerializab
         'is_archived' => 'bool',
         'archive_time' => 'string',
         'status' => 'string',
-        'probability' => 'float',
+        'probability' => 'int',
         'lost_reason' => 'string',
         'visible_to' => 'int',
         'close_time' => 'string',
@@ -630,7 +630,7 @@ class DealPostRequestBody implements ModelInterface, ArrayAccess, JsonSerializab
     /**
      * Gets probability
      *
-     * @return float|null
+     * @return int|null
      */
     public function getProbability()
     {
@@ -640,7 +640,7 @@ class DealPostRequestBody implements ModelInterface, ArrayAccess, JsonSerializab
     /**
      * Sets probability
      *
-     * @param float|null $probability The success probability percentage of the deal
+     * @param int|null $probability The success probability percentage of the deal
      *
      * @return self
      */
