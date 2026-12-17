@@ -296,7 +296,7 @@ class UpdateOrganizationItemAddress implements ModelInterface, ArrayAccess, Json
     /**
      * Sets value
      *
-     * @param string|null $value The full address of the organization
+     * @param string|null $value The full address of the organization. Send `value` with the full address whenever you set an address (to clear it, send an empty object `{}` instead); the components are optional, but they are rejected when `value` is missing or `null`. The whole address is replaced, so any component left out is cleared.
      *
      * @return self
      */
