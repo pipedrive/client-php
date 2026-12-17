@@ -5,12 +5,17 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+## [20.0.0](https://github.com/pipedrive/client-php/compare/19.4.0...20.0.0) (2026-12-17)
 ### Added
 - Documented activity custom fields in the v2 Activities API:
-  - `custom_fields` object in the request bodies of `POST /api/v2/activities` and `PATCH /api/v2/activities/{id}` and in activity responses
-  - `custom_fields` and `include_option_labels` query parameters on `GET /api/v2/activities` and `GET /api/v2/activities/{id}`
-  - `ui_visibility.show_in_activity_types` (availability of a custom field per activity type) on `GET /api/v2/activityFields` and `GET /api/v2/activityFields/{field_code}`
-- Documented the `required_on_creation` and `required_on_completion` rules (per activity type) on `GET /api/v2/activityFields` and `GET /api/v2/activityFields/{field_code}`. They are returned when requested via the `include_fields` query parameter.
+  - `custom_fields` object on `ActivityRequestBody` (`POST /api/v2/activities`, `PATCH /api/v2/activities/{id}`) and on `ActivityItem` (responses)
+  - `custom_fields` and `include_option_labels` query parameters on `getActivities` and `getActivity`
+- Added `show_in_activity_types` to `ActivityFieldItemUiVisibility`, with the new model `ActivityFieldItemUiVisibilityShowInActivityTypes` (`show_in_all`, `activity_type_ids`).
+- Added `required_on_creation` and `required_on_completion` to `ActivityFieldItem`, with the new models `ActivityFieldItemRequiredOnCreation` and `ActivityFieldItemRequiredOnCompletion` (`required_in_all`, `activity_type_ids`).
+### Changed
+- BREAKING: `ActivitiesApi::getActivities` (and its `WithHttpInfo`, `Async`, `AsyncWithHttpInfo` and `Request` variants) now takes `$custom_fields` and `$include_option_labels` before `$limit` and `$cursor`. Callers that pass `$limit` or `$cursor` positionally must switch to named arguments or update the argument order.
+- BREAKING: `ProductFieldItem::getUiVisibility()` and `setUiVisibility()` now use the new `ProductFieldItemUiVisibility` class instead of `ActivityFieldItemUiVisibility`. The fields are unchanged (`add_visible_flag`, `details_visible_flag`).
 
 ## [19.4.0](https://github.com/pipedrive/client-php/compare/19.3.0...19.4.0) (2026-12-16)
 ### Added
