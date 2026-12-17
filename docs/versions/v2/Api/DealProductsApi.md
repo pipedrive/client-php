@@ -284,7 +284,7 @@ Name | Type | Description  | Notes
 ## `getDealProducts()`
 
 ```php
-getDealProducts($id, $cursor, $limit, $sort_by, $sort_direction): \Pipedrive\versions\v2\Model\DealsProductsResponse
+getDealProducts($id, $cursor, $limit, $sort_by, $sort_direction, $custom_fields): \Pipedrive\versions\v2\Model\DealsProductsResponse
 ```
 
 List products attached to a deal
@@ -318,9 +318,10 @@ $cursor = 'cursor_example'; // string | For pagination, the marker (an opaque st
 $limit = 100; // int | For pagination, the limit of entries to be returned. If not provided, 100 items will be returned. Please note that a maximum value of 500 is allowed.
 $sort_by = 'id'; // string | The field to sort by. Supported fields: `id`, `add_time`, `update_time`, `order_nr`.
 $sort_direction = 'asc'; // string | The sorting direction. Supported values: `asc`, `desc`.
+$custom_fields = array('custom_fields_example'); // string[] | Optional comma separated string array of custom fields keys to include. If you are only interested in a particular set of custom fields, please use this parameter for faster results and smaller response.<br/>A maximum of 15 keys is allowed.
 
 try {
-    $result = $apiInstance->getDealProducts($id, $cursor, $limit, $sort_by, $sort_direction);
+    $result = $apiInstance->getDealProducts($id, $cursor, $limit, $sort_by, $sort_direction, $custom_fields);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling DealProductsApi->getDealProducts: ', $e->getMessage(), PHP_EOL;
@@ -336,6 +337,7 @@ Name | Type | Description  | Notes
  **limit** | **int**| For pagination, the limit of entries to be returned. If not provided, 100 items will be returned. Please note that a maximum value of 500 is allowed. | [optional]
  **sort_by** | **string**| The field to sort by. Supported fields: &#x60;id&#x60;, &#x60;add_time&#x60;, &#x60;update_time&#x60;, &#x60;order_nr&#x60;. | [optional] [default to &#39;id&#39;]
  **sort_direction** | **string**| The sorting direction. Supported values: &#x60;asc&#x60;, &#x60;desc&#x60;. | [optional] [default to &#39;asc&#39;]
+ **custom_fields** | [**string[]**](../Model/string.md)| Optional comma separated string array of custom fields keys to include. If you are only interested in a particular set of custom fields, please use this parameter for faster results and smaller response.&lt;br/&gt;A maximum of 15 keys is allowed. | [optional]
 
 ### Return type
 
@@ -357,7 +359,7 @@ Name | Type | Description  | Notes
 ## `getDealsProducts()`
 
 ```php
-getDealsProducts($deal_ids, $cursor, $limit, $sort_by, $sort_direction): \Pipedrive\versions\v2\Model\DealsProductsResponse
+getDealsProducts($deal_ids, $cursor, $limit, $sort_by, $sort_direction, $custom_fields): \Pipedrive\versions\v2\Model\DealsProductsResponse
 ```
 
 Get deal products of several deals
@@ -391,9 +393,10 @@ $cursor = 'cursor_example'; // string | For pagination, the marker (an opaque st
 $limit = 100; // int | For pagination, the limit of entries to be returned. If not provided, 100 items will be returned. Please note that a maximum value of 500 is allowed.
 $sort_by = 'id'; // string | The field to sort by. Supported fields: `id`, `deal_id`, `add_time`, `update_time`, `order_nr`.
 $sort_direction = 'asc'; // string | The sorting direction. Supported values: `asc`, `desc`.
+$custom_fields = array('custom_fields_example'); // string[] | Optional comma separated string array of custom fields keys to include. If you are only interested in a particular set of custom fields, please use this parameter for faster results and smaller response.<br/>A maximum of 15 keys is allowed.
 
 try {
-    $result = $apiInstance->getDealsProducts($deal_ids, $cursor, $limit, $sort_by, $sort_direction);
+    $result = $apiInstance->getDealsProducts($deal_ids, $cursor, $limit, $sort_by, $sort_direction, $custom_fields);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling DealProductsApi->getDealsProducts: ', $e->getMessage(), PHP_EOL;
@@ -409,6 +412,7 @@ Name | Type | Description  | Notes
  **limit** | **int**| For pagination, the limit of entries to be returned. If not provided, 100 items will be returned. Please note that a maximum value of 500 is allowed. | [optional]
  **sort_by** | **string**| The field to sort by. Supported fields: &#x60;id&#x60;, &#x60;deal_id&#x60;, &#x60;add_time&#x60;, &#x60;update_time&#x60;, &#x60;order_nr&#x60;. | [optional] [default to &#39;id&#39;]
  **sort_direction** | **string**| The sorting direction. Supported values: &#x60;asc&#x60;, &#x60;desc&#x60;. | [optional] [default to &#39;asc&#39;]
+ **custom_fields** | [**string[]**](../Model/string.md)| Optional comma separated string array of custom fields keys to include. If you are only interested in a particular set of custom fields, please use this parameter for faster results and smaller response.&lt;br/&gt;A maximum of 15 keys is allowed. | [optional]
 
 ### Return type
 

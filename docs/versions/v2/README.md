@@ -353,6 +353,14 @@ Class | Method | HTTP request | Description
 *DealInstallmentsApi* | [**getInstallments**](Api/DealInstallmentsApi.md#getinstallments) | **GET** /deals/installments | List installments added to a list of deals
 *DealInstallmentsApi* | [**postInstallment**](Api/DealInstallmentsApi.md#postinstallment) | **POST** /deals/{id}/installments | Add an installment to a deal
 *DealInstallmentsApi* | [**updateInstallment**](Api/DealInstallmentsApi.md#updateinstallment) | **PATCH** /deals/{id}/installments/{installment_id} | Update an installment added to a deal
+*DealProductFieldsApi* | [**addDealProductField**](Api/DealProductFieldsApi.md#adddealproductfield) | **POST** /dealProductFields | Create one deal product field
+*DealProductFieldsApi* | [**addDealProductFieldOptions**](Api/DealProductFieldsApi.md#adddealproductfieldoptions) | **POST** /dealProductFields/{field_code}/options | Add deal product field options in bulk
+*DealProductFieldsApi* | [**deleteDealProductField**](Api/DealProductFieldsApi.md#deletedealproductfield) | **DELETE** /dealProductFields/{field_code} | Delete one deal product field
+*DealProductFieldsApi* | [**deleteDealProductFieldOptions**](Api/DealProductFieldsApi.md#deletedealproductfieldoptions) | **DELETE** /dealProductFields/{field_code}/options | Delete deal product field options in bulk
+*DealProductFieldsApi* | [**getDealProductField**](Api/DealProductFieldsApi.md#getdealproductfield) | **GET** /dealProductFields/{field_code} | Get one deal product field
+*DealProductFieldsApi* | [**getDealProductFields**](Api/DealProductFieldsApi.md#getdealproductfields) | **GET** /dealProductFields | Get all deal product fields
+*DealProductFieldsApi* | [**updateDealProductField**](Api/DealProductFieldsApi.md#updatedealproductfield) | **PATCH** /dealProductFields/{field_code} | Update one deal product field
+*DealProductFieldsApi* | [**updateDealProductFieldOptions**](Api/DealProductFieldsApi.md#updatedealproductfieldoptions) | **PATCH** /dealProductFields/{field_code}/options | Update deal product field options in bulk
 *DealProductsApi* | [**addDealProduct**](Api/DealProductsApi.md#adddealproduct) | **POST** /deals/{id}/products | Add a product to a deal
 *DealProductsApi* | [**addManyDealProducts**](Api/DealProductsApi.md#addmanydealproducts) | **POST** /deals/{id}/products/bulk | Add multiple products to a deal
 *DealProductsApi* | [**deleteDealProduct**](Api/DealProductsApi.md#deletedealproduct) | **DELETE** /deals/{id}/products/{product_attachment_id} | Delete an attached product from a deal
@@ -543,6 +551,8 @@ Class | Method | HTTP request | Description
  - [CreateDealField](Model/CreateDealField.md)
  - [CreateDealFieldRequest](Model/CreateDealFieldRequest.md)
  - [CreateDealFieldRequestOptions](Model/CreateDealFieldRequestOptions.md)
+ - [CreateDealProductField](Model/CreateDealProductField.md)
+ - [CreateDealProductFieldRequest](Model/CreateDealProductFieldRequest.md)
  - [CreateManyDealProductRequestBody](Model/CreateManyDealProductRequestBody.md)
  - [CreateManyDealProductResponse](Model/CreateManyDealProductResponse.md)
  - [CreateOrganizationField](Model/CreateOrganizationField.md)
@@ -561,6 +571,8 @@ Class | Method | HTTP request | Description
  - [DealFieldItemUiVisibilityShowInPipelines](Model/DealFieldItemUiVisibilityShowInPipelines.md)
  - [DealItem](Model/DealItem.md)
  - [DealPostRequestBody](Model/DealPostRequestBody.md)
+ - [DealProductFieldItem](Model/DealProductFieldItem.md)
+ - [DealProductFieldItemUiVisibility](Model/DealProductFieldItemUiVisibility.md)
  - [DealProductRequestBody](Model/DealProductRequestBody.md)
  - [DealSearchItem](Model/DealSearchItem.md)
  - [DealSearchItemItem](Model/DealSearchItemItem.md)
@@ -577,6 +589,7 @@ Class | Method | HTTP request | Description
  - [DeleteDealFieldData](Model/DeleteDealFieldData.md)
  - [DeleteDealProduct](Model/DeleteDealProduct.md)
  - [DeleteDealProductData](Model/DeleteDealProductData.md)
+ - [DeleteDealProductField](Model/DeleteDealProductField.md)
  - [DeleteDealResponse](Model/DeleteDealResponse.md)
  - [DeleteDealResponseData](Model/DeleteDealResponseData.md)
  - [DeleteFollowerResponse](Model/DeleteFollowerResponse.md)
@@ -627,6 +640,8 @@ Class | Method | HTTP request | Description
  - [GetConvertResponse](Model/GetConvertResponse.md)
  - [GetDealField](Model/GetDealField.md)
  - [GetDealFields](Model/GetDealFields.md)
+ - [GetDealProductField](Model/GetDealProductField.md)
+ - [GetDealProductFields](Model/GetDealProductFields.md)
  - [GetDealSearchResponse](Model/GetDealSearchResponse.md)
  - [GetDealSearchResponseAllOf](Model/GetDealSearchResponseAllOf.md)
  - [GetDealSearchResponseAllOfData](Model/GetDealSearchResponseAllOfData.md)
@@ -730,7 +745,6 @@ Class | Method | HTTP request | Description
  - [PostPatchGetStage](Model/PostPatchGetStage.md)
  - [PostPersonRequestBody](Model/PostPersonRequestBody.md)
  - [ProductFieldItem](Model/ProductFieldItem.md)
- - [ProductFieldItemUiVisibility](Model/ProductFieldItemUiVisibility.md)
  - [ProductImageResponse](Model/ProductImageResponse.md)
  - [ProductImageResponseData](Model/ProductImageResponseData.md)
  - [ProductPrice](Model/ProductPrice.md)
@@ -776,6 +790,7 @@ Class | Method | HTTP request | Description
  - [TaskPostRequest](Model/TaskPostRequest.md)
  - [UpdateAdditionalDiscountResponse](Model/UpdateAdditionalDiscountResponse.md)
  - [UpdateDealFieldRequest](Model/UpdateDealFieldRequest.md)
+ - [UpdateDealProductFieldRequest](Model/UpdateDealProductFieldRequest.md)
  - [UpdateDealProductRequestBody](Model/UpdateDealProductRequestBody.md)
  - [UpdateInstallmentResponse](Model/UpdateInstallmentResponse.md)
  - [UpdateOrganizationFieldRequest](Model/UpdateOrganizationFieldRequest.md)

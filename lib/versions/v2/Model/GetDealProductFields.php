@@ -1,6 +1,6 @@
 <?php
 /**
- * ProductFieldItemUiVisibility
+ * GetDealProductFields
  *
  * PHP version 8.0
  *
@@ -35,10 +35,9 @@ use Pipedrive\versions\v2\Traits\RawData;
 use Pipedrive\versions\v2\ObjectSerializer;
 
 /**
- * ProductFieldItemUiVisibility Class Doc Comment
+ * GetDealProductFields Class Doc Comment
  *
  * @category Class
- * @description UI visibility settings (only included when requested via include_fields parameter)
  * @package  Pipedrive\versions\v2
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -46,7 +45,7 @@ use Pipedrive\versions\v2\ObjectSerializer;
  * @template TKey int|null
  * @template TValue mixed|null
  */
-class ProductFieldItemUiVisibility implements ModelInterface, ArrayAccess, JsonSerializable
+class GetDealProductFields implements ModelInterface, ArrayAccess, JsonSerializable
 {
     use RawData;
 
@@ -57,7 +56,7 @@ class ProductFieldItemUiVisibility implements ModelInterface, ArrayAccess, JsonS
       *
       * @var string
       */
-    protected static string $openAPIModelName = 'ProductFieldItem_ui_visibility';
+    protected static string $openAPIModelName = 'GetDealProductFields';
 
     /**
       * Array of property to type mappings. Used for (de)serialization
@@ -67,8 +66,9 @@ class ProductFieldItemUiVisibility implements ModelInterface, ArrayAccess, JsonS
       * @phpsalm-var array<string, string>
       */
     protected static array $openAPITypes = [
-        'add_visible_flag' => 'bool',
-        'details_visible_flag' => 'bool'
+        'success' => 'bool',
+        'data' => '\Pipedrive\versions\v2\Model\DealProductFieldItem[]',
+        'additional_data' => '\Pipedrive\versions\v2\Model\GetActivityFieldsAdditionalData'
     ];
 
     /**
@@ -79,8 +79,9 @@ class ProductFieldItemUiVisibility implements ModelInterface, ArrayAccess, JsonS
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
-        'add_visible_flag' => null,
-        'details_visible_flag' => null
+        'success' => null,
+        'data' => null,
+        'additional_data' => null
     ];
 
     /**
@@ -114,8 +115,9 @@ class ProductFieldItemUiVisibility implements ModelInterface, ArrayAccess, JsonS
      * @var string[]
      */
     protected static $attributeMap = [
-        'add_visible_flag' => 'add_visible_flag',
-        'details_visible_flag' => 'details_visible_flag'
+        'success' => 'success',
+        'data' => 'data',
+        'additional_data' => 'additional_data'
     ];
 
     /**
@@ -124,8 +126,9 @@ class ProductFieldItemUiVisibility implements ModelInterface, ArrayAccess, JsonS
      * @var string[]
      */
     protected static $setters = [
-        'add_visible_flag' => 'setAddVisibleFlag',
-        'details_visible_flag' => 'setDetailsVisibleFlag'
+        'success' => 'setSuccess',
+        'data' => 'setData',
+        'additional_data' => 'setAdditionalData'
     ];
 
     /**
@@ -134,8 +137,9 @@ class ProductFieldItemUiVisibility implements ModelInterface, ArrayAccess, JsonS
      * @var string[]
      */
     protected static $getters = [
-        'add_visible_flag' => 'getAddVisibleFlag',
-        'details_visible_flag' => 'getDetailsVisibleFlag'
+        'success' => 'getSuccess',
+        'data' => 'getData',
+        'additional_data' => 'getAdditionalData'
     ];
 
     /**
@@ -205,8 +209,9 @@ class ProductFieldItemUiVisibility implements ModelInterface, ArrayAccess, JsonS
      */
     public function __construct(?array $data = null)
     {
-        $this->container['add_visible_flag'] = $data['add_visible_flag'] ?? null;
-        $this->container['details_visible_flag'] = $data['details_visible_flag'] ?? null;
+        $this->container['success'] = $data['success'] ?? null;
+        $this->container['data'] = $data['data'] ?? null;
+        $this->container['additional_data'] = $data['additional_data'] ?? null;
     }
 
     /**
@@ -236,49 +241,73 @@ class ProductFieldItemUiVisibility implements ModelInterface, ArrayAccess, JsonS
 
 
     /**
-     * Gets add_visible_flag
+     * Gets success
      *
      * @return bool|null
      */
-    public function getAddVisibleFlag()
+    public function getSuccess()
     {
-        return $this->container['add_visible_flag'];
+        return $this->container['success'];
     }
 
     /**
-     * Sets add_visible_flag
+     * Sets success
      *
-     * @param bool|null $add_visible_flag Whether the field is shown in the add modal
+     * @param bool|null $success Whether the request was successful
      *
      * @return self
      */
-    public function setAddVisibleFlag($add_visible_flag): self
+    public function setSuccess($success): self
     {
-        $this->container['add_visible_flag'] = $add_visible_flag;
+        $this->container['success'] = $success;
 
         return $this;
     }
 
     /**
-     * Gets details_visible_flag
+     * Gets data
      *
-     * @return bool|null
+     * @return \Pipedrive\versions\v2\Model\DealProductFieldItem[]|null
      */
-    public function getDetailsVisibleFlag()
+    public function getData()
     {
-        return $this->container['details_visible_flag'];
+        return $this->container['data'];
     }
 
     /**
-     * Sets details_visible_flag
+     * Sets data
      *
-     * @param bool|null $details_visible_flag Whether the field is shown in the details view (read-only)
+     * @param \Pipedrive\versions\v2\Model\DealProductFieldItem[]|null $data data
      *
      * @return self
      */
-    public function setDetailsVisibleFlag($details_visible_flag): self
+    public function setData($data): self
     {
-        $this->container['details_visible_flag'] = $details_visible_flag;
+        $this->container['data'] = $data;
+
+        return $this;
+    }
+
+    /**
+     * Gets additional_data
+     *
+     * @return \Pipedrive\versions\v2\Model\GetActivityFieldsAdditionalData|null
+     */
+    public function getAdditionalData()
+    {
+        return $this->container['additional_data'];
+    }
+
+    /**
+     * Sets additional_data
+     *
+     * @param \Pipedrive\versions\v2\Model\GetActivityFieldsAdditionalData|null $additional_data additional_data
+     *
+     * @return self
+     */
+    public function setAdditionalData($additional_data): self
+    {
+        $this->container['additional_data'] = $additional_data;
 
         return $this;
     }
