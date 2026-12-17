@@ -5,11 +5,12 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+## [24.0.0](https://github.com/pipedrive/client-php/compare/23.1.0...24.0.0) (2026-12-17)
+### Added
+- Added the `UpdateOrganizationItemAddress` and `UpdatePersonItemAddress` models for the `address` and `postal_address` fields of the update requests. Their descriptions say to send an empty object `{}` to clear the address.
 ### Changed
-- Breaking: request fields of `PATCH /api/v2/organizations/{id}` and `PATCH /api/v2/persons/{id}` that the API already rejects `null` for with a 400 are no longer marked `nullable`, so the Node.js SDK types narrow from nullable `T | null` to non-nullable `T`:
-  - `address`, `website`, `linkedin`, `industry`, `annual_revenue` and `employee_count` in the `PATCH /api/v2/organizations/{id}` request body
-  - `postal_address` in the `PATCH /api/v2/persons/{id}` request body
-- The `address` and `postal_address` descriptions of those request bodies now say to send an empty object `{}` to clear the address. Responses and the `POST` request bodies are unchanged
+- BREAKING: `UpdateOrganizationRequestBody::address` is now typed `UpdateOrganizationItemAddress` (was `OrganizationItemAddress`), and `UpdatePersonRequestBody::postal_address` is now typed `UpdatePersonItemAddress` (was `PersonItemAddress`). This affects the property types and the `getAddress()`, `setAddress()`, `getPostalAddress()` and `setPostalAddress()` docblocks. The new classes have the same fields as the old ones. Setters have no native type hint, so passing the old classes still runs, but code that type-hints on the old classes or runs static analysis needs updating. Responses and `POST` request bodies are unchanged.
 
 ## [23.1.0](https://github.com/pipedrive/client-php/compare/23.0.0...23.1.0) (2026-12-17)
 ### Added
