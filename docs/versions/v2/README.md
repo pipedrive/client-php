@@ -745,6 +745,7 @@ Class | Method | HTTP request | Description
  - [PostPatchGetStage](Model/PostPatchGetStage.md)
  - [PostPersonRequestBody](Model/PostPersonRequestBody.md)
  - [ProductFieldItem](Model/ProductFieldItem.md)
+ - [ProductFieldItemUiVisibility](Model/ProductFieldItemUiVisibility.md)
  - [ProductImageResponse](Model/ProductImageResponse.md)
  - [ProductImageResponseData](Model/ProductImageResponseData.md)
  - [ProductPrice](Model/ProductPrice.md)
