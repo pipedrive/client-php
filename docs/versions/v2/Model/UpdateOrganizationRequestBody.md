@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **owner_id** | **int** | The ID of the user who owns the organization | [optional]
 **visible_to** | **int** | The visibility of the organization | [optional]
 **label_ids** | **int[]** | The IDs of labels assigned to the organization | [optional]
-**address** | [**\Pipedrive\versions\v2\Model\OrganizationItemAddress**](OrganizationItemAddress.md) |  | [optional]
+**address** | [**\Pipedrive\versions\v2\Model\UpdateOrganizationItemAddress**](UpdateOrganizationItemAddress.md) |  | [optional]
 **website** | **string** | The website of the organization | [optional]
 **linkedin** | **string** | The LinkedIn profile URL of the organization | [optional]
 **industry** | **int** | The industry the organization belongs to | [optional]

@@ -6,6 +6,12 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+## [24.0.0](https://github.com/pipedrive/client-php/compare/23.1.0...24.0.0) (2026-12-17)
+### Added
+- Added the `UpdateOrganizationItemAddress` and `UpdatePersonItemAddress` models for the `address` and `postal_address` fields of the update requests. Their descriptions say to send an empty object `{}` to clear the address.
+### Changed
+- BREAKING: `UpdateOrganizationRequestBody::address` is now typed `UpdateOrganizationItemAddress` (was `OrganizationItemAddress`), and `UpdatePersonRequestBody::postal_address` is now typed `UpdatePersonItemAddress` (was `PersonItemAddress`). This affects the property types and the `getAddress()`, `setAddress()`, `getPostalAddress()` and `setPostalAddress()` docblocks. The new classes have the same fields as the old ones. Setters have no native type hint, so passing the old classes still runs, but code that type-hints on the old classes or runs static analysis needs updating. Responses and `POST` request bodies are unchanged.
+
 ## [23.1.0](https://github.com/pipedrive/client-php/compare/23.0.0...23.1.0) (2026-12-17)
 ### Added
 - Added the `update_user_id` field to the activity object returned by `GET /api/v2/activities`, `GET /api/v2/activities/{id}`, `POST /api/v2/activities` and `PATCH /api/v2/activities/{id}`. It is the ID of the user who last updated the activity and can be `null`.

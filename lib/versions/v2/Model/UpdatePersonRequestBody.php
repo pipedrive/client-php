@@ -75,7 +75,7 @@ class UpdatePersonRequestBody implements ModelInterface, ArrayAccess, JsonSerial
         'phones' => '\Pipedrive\versions\v2\Model\PersonItemPhone[]',
         'visible_to' => 'int',
         'label_ids' => 'int[]',
-        'postal_address' => '\Pipedrive\versions\v2\Model\PersonItemAddress',
+        'postal_address' => '\Pipedrive\versions\v2\Model\UpdatePersonItemAddress',
         'notes' => 'string',
         'im' => '\Pipedrive\versions\v2\Model\PersonItemIm[]',
         'birthday' => 'string',
@@ -644,7 +644,7 @@ class UpdatePersonRequestBody implements ModelInterface, ArrayAccess, JsonSerial
     /**
      * Gets postal_address
      *
-     * @return \Pipedrive\versions\v2\Model\PersonItemAddress|null
+     * @return \Pipedrive\versions\v2\Model\UpdatePersonItemAddress|null
      */
     public function getPostalAddress()
     {
@@ -654,7 +654,7 @@ class UpdatePersonRequestBody implements ModelInterface, ArrayAccess, JsonSerial
     /**
      * Sets postal_address
      *
-     * @param \Pipedrive\versions\v2\Model\PersonItemAddress|null $postal_address postal_address
+     * @param \Pipedrive\versions\v2\Model\UpdatePersonItemAddress|null $postal_address postal_address
      *
      * @return self
      */

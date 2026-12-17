@@ -70,7 +70,7 @@ class UpdateOrganizationRequestBody implements ModelInterface, ArrayAccess, Json
         'owner_id' => 'int',
         'visible_to' => 'int',
         'label_ids' => 'int[]',
-        'address' => '\Pipedrive\versions\v2\Model\OrganizationItemAddress',
+        'address' => '\Pipedrive\versions\v2\Model\UpdateOrganizationItemAddress',
         'website' => 'string',
         'linkedin' => 'string',
         'industry' => 'int',
@@ -387,7 +387,7 @@ class UpdateOrganizationRequestBody implements ModelInterface, ArrayAccess, Json
     /**
      * Gets address
      *
-     * @return \Pipedrive\versions\v2\Model\OrganizationItemAddress|null
+     * @return \Pipedrive\versions\v2\Model\UpdateOrganizationItemAddress|null
      */
     public function getAddress()
     {
@@ -397,7 +397,7 @@ class UpdateOrganizationRequestBody implements ModelInterface, ArrayAccess, Json
     /**
      * Sets address
      *
-     * @param \Pipedrive\versions\v2\Model\OrganizationItemAddress|null $address address
+     * @param \Pipedrive\versions\v2\Model\UpdateOrganizationItemAddress|null $address address
      *
      * @return self
      */

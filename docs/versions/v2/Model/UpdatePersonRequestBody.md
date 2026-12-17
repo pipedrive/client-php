@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 **phones** | [**\Pipedrive\versions\v2\Model\PersonItemPhone[]**](PersonItemPhone.md) | The phones of the person | [optional]
 **visible_to** | **int** | The visibility of the person | [optional]
 **label_ids** | **int[]** | The IDs of labels assigned to the person | [optional]
-**postal_address** | [**\Pipedrive\versions\v2\Model\PersonItemAddress**](PersonItemAddress.md) |  | [optional]
+**postal_address** | [**\Pipedrive\versions\v2\Model\UpdatePersonItemAddress**](UpdatePersonItemAddress.md) |  | [optional]
 **notes** | **string** | Contact sync notes of the person, maximum 10 000 characters. Only accepted when contact sync is enabled for the company; otherwise the request returns 403. | [optional]
 **im** | [**\Pipedrive\versions\v2\Model\PersonItemIm[]**](PersonItemIm.md) | The instant messaging accounts of the person. Only accepted when contact sync is enabled for the company; otherwise the request returns 403. | [optional]
 **birthday** | **string** | The birthday of the person. Only accepted when contact sync is enabled for the company; otherwise the request returns 403. | [optional]
