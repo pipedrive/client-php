@@ -6,6 +6,10 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+## [22.0.1](https://github.com/pipedrive/client-php/compare/22.0.0...22.0.1) (2026-12-17)
+### Fixed
+- Corrected the `custom_fields` query parameter description on the v2 deals, deal products, activities, persons, organizations and products endpoints. It no longer says that placeholder values such as `x`, `none` or `__none__` are rejected. It now says that only keys of existing custom fields are accepted, that they can be found in the entity's fields endpoint, and that omitting the parameter returns all custom fields. This changes documentation only, with no change to method signatures or behaviour.
+
 ## [22.0.0](https://github.com/pipedrive/client-php/compare/21.0.0...22.0.0) (2026-12-17)
 ### Added
 - Added the `STATUS_OPEN`, `STATUS_WON` and `STATUS_LOST` constants and `getStatusAllowableValues()` to `DealPostRequestBody` and `PatchDealRequestBody`.
