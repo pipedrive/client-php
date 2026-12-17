@@ -4,7 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**name** | **string** | The name of the person |
+**name** | **string** | The name of the person. Required unless both &#x60;first_name&#x60; and &#x60;last_name&#x60; are given; do not combine it with them. | [optional]
+**first_name** | **string** | The first name of the person. Must be sent together with &#x60;last_name&#x60; and cannot be combined with &#x60;name&#x60;. Can be an empty string if &#x60;last_name&#x60; is not empty. The value is saved as given, without automatic name splitting. | [optional]
+**last_name** | **string** | The last name of the person. Must be sent together with &#x60;first_name&#x60; and cannot be combined with &#x60;name&#x60;. Can be an empty string if &#x60;first_name&#x60; is not empty. The value is saved as given, without automatic name splitting. | [optional]
 **owner_id** | **int** | The ID of the user who owns the person | [optional]
 **org_id** | **int** | The ID of the organization linked to the person | [optional]
 **add_time** | **string** | The creation date and time of the person | [optional]

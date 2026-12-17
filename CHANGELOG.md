@@ -6,6 +6,12 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+## [20.2.0](https://github.com/pipedrive/client-php/compare/20.1.0...20.2.0) (2026-12-17)
+### Added
+- Added `first_name` and `last_name` properties (`getFirstName`, `setFirstName`, `getLastName`, `setLastName`) to `PostPersonRequestBody` and `UpdatePersonRequestBody` for `POST /api/v2/persons` and `PATCH /api/v2/persons/{id}`. They cannot be combined with `name`. On `POST`, send both; one of them can be an empty string. On `PATCH`, you can send just one; the other keeps its current value. Values are saved as given, without automatic name splitting.
+### Changed
+- `PostPersonRequestBody::name` is now optional because `first_name` and `last_name` can be sent instead. `valid()` and `listInvalidProperties()` no longer report a missing `name` as invalid, and `getName()` is documented as `string|null`.
+
 ## [20.1.0](https://github.com/pipedrive/client-php/compare/20.0.0...20.1.0) (2026-12-17)
 ### Changed
 - Changed the type of `probability` from `float` to `int` in the v2 models `Deal`, `DealItem`, `DealPostRequestBody` and `PatchDealRequestBody`. Responses now deserialize `probability` as an integer, and the setter docblocks document `int|null`.

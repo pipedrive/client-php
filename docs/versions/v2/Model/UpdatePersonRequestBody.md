@@ -4,7 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**name** | **string** | The name of the person | [optional]
+**name** | **string** | The name of the person. Cannot be combined with &#x60;first_name&#x60; or &#x60;last_name&#x60;. | [optional]
+**first_name** | **string** | The first name of the person. Cannot be combined with &#x60;name&#x60;. If sent without &#x60;last_name&#x60;, the person&#39;s current last name is kept. The value is saved as given, without automatic name splitting. | [optional]
+**last_name** | **string** | The last name of the person. Cannot be combined with &#x60;name&#x60;. If sent without &#x60;first_name&#x60;, the person&#39;s current first name is kept. The value is saved as given, without automatic name splitting. | [optional]
 **owner_id** | **int** | The ID of the user who owns the person | [optional]
 **org_id** | **int** | The ID of the organization linked to the person | [optional]
 **emails** | [**\Pipedrive\versions\v2\Model\PersonItemEmail[]**](PersonItemEmail.md) | The emails of the person | [optional]

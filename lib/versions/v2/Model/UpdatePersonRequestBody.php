@@ -67,6 +67,8 @@ class UpdatePersonRequestBody implements ModelInterface, ArrayAccess, JsonSerial
       */
     protected static array $openAPITypes = [
         'name' => 'string',
+        'first_name' => 'string',
+        'last_name' => 'string',
         'owner_id' => 'int',
         'org_id' => 'int',
         'emails' => '\Pipedrive\versions\v2\Model\PersonItemEmail[]',
@@ -93,6 +95,8 @@ class UpdatePersonRequestBody implements ModelInterface, ArrayAccess, JsonSerial
       */
     protected static $openAPIFormats = [
         'name' => null,
+        'first_name' => null,
+        'last_name' => null,
         'owner_id' => null,
         'org_id' => null,
         'emails' => null,
@@ -142,6 +146,8 @@ class UpdatePersonRequestBody implements ModelInterface, ArrayAccess, JsonSerial
      */
     protected static $attributeMap = [
         'name' => 'name',
+        'first_name' => 'first_name',
+        'last_name' => 'last_name',
         'owner_id' => 'owner_id',
         'org_id' => 'org_id',
         'emails' => 'emails',
@@ -166,6 +172,8 @@ class UpdatePersonRequestBody implements ModelInterface, ArrayAccess, JsonSerial
      */
     protected static $setters = [
         'name' => 'setName',
+        'first_name' => 'setFirstName',
+        'last_name' => 'setLastName',
         'owner_id' => 'setOwnerId',
         'org_id' => 'setOrgId',
         'emails' => 'setEmails',
@@ -190,6 +198,8 @@ class UpdatePersonRequestBody implements ModelInterface, ArrayAccess, JsonSerial
      */
     protected static $getters = [
         'name' => 'getName',
+        'first_name' => 'getFirstName',
+        'last_name' => 'getLastName',
         'owner_id' => 'getOwnerId',
         'org_id' => 'getOrgId',
         'emails' => 'getEmails',
@@ -334,6 +344,8 @@ class UpdatePersonRequestBody implements ModelInterface, ArrayAccess, JsonSerial
     public function __construct(?array $data = null)
     {
         $this->container['name'] = $data['name'] ?? null;
+        $this->container['first_name'] = $data['first_name'] ?? null;
+        $this->container['last_name'] = $data['last_name'] ?? null;
         $this->container['owner_id'] = $data['owner_id'] ?? null;
         $this->container['org_id'] = $data['org_id'] ?? null;
         $this->container['emails'] = $data['emails'] ?? null;
@@ -417,13 +429,61 @@ class UpdatePersonRequestBody implements ModelInterface, ArrayAccess, JsonSerial
     /**
      * Sets name
      *
-     * @param string|null $name The name of the person
+     * @param string|null $name The name of the person. Cannot be combined with `first_name` or `last_name`.
      *
      * @return self
      */
     public function setName($name): self
     {
         $this->container['name'] = $name;
+
+        return $this;
+    }
+
+    /**
+     * Gets first_name
+     *
+     * @return string|null
+     */
+    public function getFirstName()
+    {
+        return $this->container['first_name'];
+    }
+
+    /**
+     * Sets first_name
+     *
+     * @param string|null $first_name The first name of the person. Cannot be combined with `name`. If sent without `last_name`, the person's current last name is kept. The value is saved as given, without automatic name splitting.
+     *
+     * @return self
+     */
+    public function setFirstName($first_name): self
+    {
+        $this->container['first_name'] = $first_name;
+
+        return $this;
+    }
+
+    /**
+     * Gets last_name
+     *
+     * @return string|null
+     */
+    public function getLastName()
+    {
+        return $this->container['last_name'];
+    }
+
+    /**
+     * Sets last_name
+     *
+     * @param string|null $last_name The last name of the person. Cannot be combined with `name`. If sent without `first_name`, the person's current first name is kept. The value is saved as given, without automatic name splitting.
+     *
+     * @return self
+     */
+    public function setLastName($last_name): self
+    {
+        $this->container['last_name'] = $last_name;
 
         return $this;
     }

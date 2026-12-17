@@ -67,6 +67,8 @@ class PostPersonRequestBody implements ModelInterface, ArrayAccess, JsonSerializ
       */
     protected static array $openAPITypes = [
         'name' => 'string',
+        'first_name' => 'string',
+        'last_name' => 'string',
         'owner_id' => 'int',
         'org_id' => 'int',
         'add_time' => 'string',
@@ -94,6 +96,8 @@ class PostPersonRequestBody implements ModelInterface, ArrayAccess, JsonSerializ
       */
     protected static $openAPIFormats = [
         'name' => null,
+        'first_name' => null,
+        'last_name' => null,
         'owner_id' => null,
         'org_id' => null,
         'add_time' => null,
@@ -144,6 +148,8 @@ class PostPersonRequestBody implements ModelInterface, ArrayAccess, JsonSerializ
      */
     protected static $attributeMap = [
         'name' => 'name',
+        'first_name' => 'first_name',
+        'last_name' => 'last_name',
         'owner_id' => 'owner_id',
         'org_id' => 'org_id',
         'add_time' => 'add_time',
@@ -169,6 +175,8 @@ class PostPersonRequestBody implements ModelInterface, ArrayAccess, JsonSerializ
      */
     protected static $setters = [
         'name' => 'setName',
+        'first_name' => 'setFirstName',
+        'last_name' => 'setLastName',
         'owner_id' => 'setOwnerId',
         'org_id' => 'setOrgId',
         'add_time' => 'setAddTime',
@@ -194,6 +202,8 @@ class PostPersonRequestBody implements ModelInterface, ArrayAccess, JsonSerializ
      */
     protected static $getters = [
         'name' => 'getName',
+        'first_name' => 'getFirstName',
+        'last_name' => 'getLastName',
         'owner_id' => 'getOwnerId',
         'org_id' => 'getOrgId',
         'add_time' => 'getAddTime',
@@ -339,6 +349,8 @@ class PostPersonRequestBody implements ModelInterface, ArrayAccess, JsonSerializ
     public function __construct(?array $data = null)
     {
         $this->container['name'] = $data['name'] ?? null;
+        $this->container['first_name'] = $data['first_name'] ?? null;
+        $this->container['last_name'] = $data['last_name'] ?? null;
         $this->container['owner_id'] = $data['owner_id'] ?? null;
         $this->container['org_id'] = $data['org_id'] ?? null;
         $this->container['add_time'] = $data['add_time'] ?? null;
@@ -368,9 +380,6 @@ class PostPersonRequestBody implements ModelInterface, ArrayAccess, JsonSerializ
     {
         $invalidProperties = [];
 
-        if ($this->container['name'] === null) {
-            $invalidProperties[] = "'name' can't be null";
-        }
         $allowedValues = $this->getMarketingStatusAllowableValues();
         if (!is_null($this->container['marketing_status']) && !in_array($this->container['marketing_status'], $allowedValues, true)) {
             $invalidProperties[] = sprintf(
@@ -416,7 +425,7 @@ class PostPersonRequestBody implements ModelInterface, ArrayAccess, JsonSerializ
     /**
      * Gets name
      *
-     * @return string
+     * @return string|null
      */
     public function getName()
     {
@@ -426,13 +435,61 @@ class PostPersonRequestBody implements ModelInterface, ArrayAccess, JsonSerializ
     /**
      * Sets name
      *
-     * @param string $name The name of the person
+     * @param string|null $name The name of the person. Required unless both `first_name` and `last_name` are given; do not combine it with them.
      *
      * @return self
      */
     public function setName($name): self
     {
         $this->container['name'] = $name;
+
+        return $this;
+    }
+
+    /**
+     * Gets first_name
+     *
+     * @return string|null
+     */
+    public function getFirstName()
+    {
+        return $this->container['first_name'];
+    }
+
+    /**
+     * Sets first_name
+     *
+     * @param string|null $first_name The first name of the person. Must be sent together with `last_name` and cannot be combined with `name`. Can be an empty string if `last_name` is not empty. The value is saved as given, without automatic name splitting.
+     *
+     * @return self
+     */
+    public function setFirstName($first_name): self
+    {
+        $this->container['first_name'] = $first_name;
+
+        return $this;
+    }
+
+    /**
+     * Gets last_name
+     *
+     * @return string|null
+     */
+    public function getLastName()
+    {
+        return $this->container['last_name'];
+    }
+
+    /**
+     * Sets last_name
+     *
+     * @param string|null $last_name The last name of the person. Must be sent together with `first_name` and cannot be combined with `name`. Can be an empty string if `first_name` is not empty. The value is saved as given, without automatic name splitting.
+     *
+     * @return self
+     */
+    public function setLastName($last_name): self
+    {
+        $this->container['last_name'] = $last_name;
 
         return $this;
     }
