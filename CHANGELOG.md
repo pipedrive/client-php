@@ -6,6 +6,10 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+## [23.1.0](https://github.com/pipedrive/client-php/compare/23.0.0...23.1.0) (2026-12-17)
+### Added
+- Added the `update_user_id` field to the activity object returned by `GET /api/v2/activities`, `GET /api/v2/activities/{id}`, `POST /api/v2/activities` and `PATCH /api/v2/activities/{id}`. It is the ID of the user who last updated the activity and can be `null`.
+
 ## [23.0.0](https://github.com/pipedrive/client-php/compare/22.0.1...23.0.0) (2026-12-17)
 ### Added
 - Added the optional `converted` parameter to `LeadsApi::getLeads()` and `LeadsApi::getArchivedLeads()` (and their `WithHttpInfo`, `Async` and `Request` variants), mapped to the `converted` query parameter of `GET /v1/leads` and `GET /v1/leads/archived`, to also return leads that were converted to a deal.
