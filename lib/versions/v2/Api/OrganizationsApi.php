@@ -719,7 +719,7 @@ class OrganizationsApi
     /**
      * Operation deleteOrganization
      *
-     * Delete a organization
+     * Delete an organization
      *
      * @param  int $id The ID of the organization (required)
      *
@@ -736,7 +736,7 @@ class OrganizationsApi
     /**
      * Operation deleteOrganizationWithHttpInfo
      *
-     * Delete a organization
+     * Delete an organization
      *
      * @param  int $id The ID of the organization (required)
      *
@@ -837,7 +837,7 @@ class OrganizationsApi
     /**
      * Operation deleteOrganizationAsync
      *
-     * Delete a organization
+     * Delete an organization
      *
      * @param  int $id The ID of the organization (required)
      *
@@ -857,7 +857,7 @@ class OrganizationsApi
     /**
      * Operation deleteOrganizationAsyncWithHttpInfo
      *
-     * Delete a organization
+     * Delete an organization
      *
      * @param  int $id The ID of the organization (required)
      *
@@ -1331,7 +1331,7 @@ class OrganizationsApi
     /**
      * Operation getOrganization
      *
-     * Get details of a organization
+     * Get details of an organization
      *
      * @param  int $id The ID of the organization (required)
      * @param  string[]|null $include_fields Optional comma separated string array of additional fields to include. Only the values listed here are accepted. Regular fields are always returned, so don&#39;t list them here. (optional)
@@ -1352,7 +1352,7 @@ class OrganizationsApi
     /**
      * Operation getOrganizationWithHttpInfo
      *
-     * Get details of a organization
+     * Get details of an organization
      *
      * @param  int $id The ID of the organization (required)
      * @param  string[]|null $include_fields Optional comma separated string array of additional fields to include. Only the values listed here are accepted. Regular fields are always returned, so don&#39;t list them here. (optional)
@@ -1457,7 +1457,7 @@ class OrganizationsApi
     /**
      * Operation getOrganizationAsync
      *
-     * Get details of a organization
+     * Get details of an organization
      *
      * @param  int $id The ID of the organization (required)
      * @param  string[]|null $include_fields Optional comma separated string array of additional fields to include. Only the values listed here are accepted. Regular fields are always returned, so don&#39;t list them here. (optional)
@@ -1481,7 +1481,7 @@ class OrganizationsApi
     /**
      * Operation getOrganizationAsyncWithHttpInfo
      *
-     * Get details of a organization
+     * Get details of an organization
      *
      * @param  int $id The ID of the organization (required)
      * @param  string[]|null $include_fields Optional comma separated string array of additional fields to include. Only the values listed here are accepted. Regular fields are always returned, so don&#39;t list them here. (optional)
@@ -3166,7 +3166,7 @@ class OrganizationsApi
     /**
      * Operation updateOrganization
      *
-     * Update a organization
+     * Update an organization
      *
      * @param  int $id The ID of the organization (required)
      * @param  \Pipedrive\versions\v2\Model\UpdateOrganizationRequestBody|null $update_organization_request_body update_organization_request_body (optional)
@@ -3184,7 +3184,7 @@ class OrganizationsApi
     /**
      * Operation updateOrganizationWithHttpInfo
      *
-     * Update a organization
+     * Update an organization
      *
      * @param  int $id The ID of the organization (required)
      * @param  \Pipedrive\versions\v2\Model\UpdateOrganizationRequestBody|null $update_organization_request_body (optional)
@@ -3286,7 +3286,7 @@ class OrganizationsApi
     /**
      * Operation updateOrganizationAsync
      *
-     * Update a organization
+     * Update an organization
      *
      * @param  int $id The ID of the organization (required)
      * @param  \Pipedrive\versions\v2\Model\UpdateOrganizationRequestBody|null $update_organization_request_body (optional)
@@ -3307,7 +3307,7 @@ class OrganizationsApi
     /**
      * Operation updateOrganizationAsyncWithHttpInfo
      *
-     * Update a organization
+     * Update an organization
      *
      * @param  int $id The ID of the organization (required)
      * @param  \Pipedrive\versions\v2\Model\UpdateOrganizationRequestBody|null $update_organization_request_body (optional)

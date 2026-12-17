@@ -5,6 +5,8 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+### Fixed
+- Fixed a grammar typo ("a organization" → "an organization") in the summary and description of `DELETE /api/v2/organizations/{id}` and `PATCH /api/v2/organizations/{id}`, and in the summary of `GET /api/v2/organizations/{id}`
 
 ## [24.1.0](https://github.com/pipedrive/client-php/compare/24.0.0...24.1.0) (2026-12-17)
 ### Changed
