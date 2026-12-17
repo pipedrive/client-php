@@ -6,6 +6,13 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+## [20.3.0](https://github.com/pipedrive/client-php/compare/20.2.0...20.3.0) (2026-12-17)
+### Added
+- Added the `ProjectReturnedObjectFragment` model (v1) and the `ActivityRequestBodyAttendees` model (v2).
+### Changed
+- `ActivityRequestBody::attendees` is now typed `ActivityRequestBodyAttendees[]` instead of `ActivityItemAttendees[]` (v2). The properties are identical (`email`, `name`, `status`, `is_organizer`, `person_id`, `user_id`).
+- Moved `template_id` to the second position in `ProjectPostObject` (v1). The properties and types are unchanged, only the order in serialized JSON differs.
+
 ## [20.2.0](https://github.com/pipedrive/client-php/compare/20.1.0...20.2.0) (2026-12-17)
 ### Added
 - Added `first_name` and `last_name` properties (`getFirstName`, `setFirstName`, `getLastName`, `setLastName`) to `PostPersonRequestBody` and `UpdatePersonRequestBody` for `POST /api/v2/persons` and `PATCH /api/v2/persons/{id}`. They cannot be combined with `name`. On `POST`, send both; one of them can be an empty string. On `PATCH`, you can send just one; the other keeps its current value. Values are saved as given, without automatic name splitting.

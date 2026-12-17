@@ -1013,6 +1013,7 @@ Class | Method | HTTP request | Description
  - [ProjectPutObject](Model/ProjectPutObject.md)
  - [ProjectPutPlanItemBodyObject](Model/ProjectPutPlanItemBodyObject.md)
  - [ProjectResponseObject](Model/ProjectResponseObject.md)
+ - [ProjectReturnedObjectFragment](Model/ProjectReturnedObjectFragment.md)
  - [PutRole](Model/PutRole.md)
  - [PutRoleAllOf](Model/PutRoleAllOf.md)
  - [PutRolePipelinesBody](Model/PutRolePipelinesBody.md)

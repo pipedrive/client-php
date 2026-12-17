@@ -80,7 +80,7 @@ class ActivityRequestBody implements ModelInterface, ArrayAccess, JsonSerializab
         'done' => 'bool',
         'location' => '\Pipedrive\versions\v2\Model\ActivityRequestBodyLocation',
         'participants' => '\Pipedrive\versions\v2\Model\ActivityItemParticipants[]',
-        'attendees' => '\Pipedrive\versions\v2\Model\ActivityItemAttendees[]',
+        'attendees' => '\Pipedrive\versions\v2\Model\ActivityRequestBodyAttendees[]',
         'public_description' => 'string',
         'priority' => 'int',
         'outcome' => 'int',
@@ -681,7 +681,7 @@ class ActivityRequestBody implements ModelInterface, ArrayAccess, JsonSerializab
     /**
      * Gets attendees
      *
-     * @return \Pipedrive\versions\v2\Model\ActivityItemAttendees[]|null
+     * @return \Pipedrive\versions\v2\Model\ActivityRequestBodyAttendees[]|null
      */
     public function getAttendees()
     {
@@ -691,7 +691,7 @@ class ActivityRequestBody implements ModelInterface, ArrayAccess, JsonSerializab
     /**
      * Sets attendees
      *
-     * @param \Pipedrive\versions\v2\Model\ActivityItemAttendees[]|null $attendees The attendees of the activity
+     * @param \Pipedrive\versions\v2\Model\ActivityRequestBodyAttendees[]|null $attendees The attendees of the activity
      *
      * @return self
      */
