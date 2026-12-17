@@ -6,6 +6,13 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+## [23.0.0](https://github.com/pipedrive/client-php/compare/22.0.1...23.0.0) (2026-12-17)
+### Added
+- Added the optional `converted` parameter to `LeadsApi::getLeads()` and `LeadsApi::getArchivedLeads()` (and their `WithHttpInfo`, `Async` and `Request` variants), mapped to the `converted` query parameter of `GET /v1/leads` and `GET /v1/leads/archived`, to also return leads that were converted to a deal.
+- Added the `deal_id` field with `getDealId()` and `setDealId()` to `LeadResponse` (the deal the lead was converted to, `null` unless converted). It appears in the responses of `GET /v1/leads`, `GET /v1/leads/archived`, `POST /v1/leads`, `GET /v1/leads/{id}` and `PATCH /v1/leads/{id}`.
+### Changed
+- BREAKING: `converted` is placed before `sort` in the signatures of `LeadsApi::getLeads()` and `LeadsApi::getArchivedLeads()`. Code that passes `$sort` positionally must now pass `$converted` first or use a named argument (`sort: ...`).
+
 ## [22.0.1](https://github.com/pipedrive/client-php/compare/22.0.0...22.0.1) (2026-12-17)
 ### Fixed
 - Corrected the `custom_fields` query parameter description on the v2 deals, deal products, activities, persons, organizations and products endpoints. It no longer says that placeholder values such as `x`, `none` or `__none__` are rejected. It now says that only keys of existing custom fields are accepted, that they can be found in the entity's fields endpoint, and that omitting the parameter returns all custom fields. This changes documentation only, with no change to method signatures or behaviour.
