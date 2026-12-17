@@ -6,6 +6,10 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+## [24.1.1](https://github.com/pipedrive/client-php/compare/24.1.0...24.1.1) (2026-12-17)
+### Fixed
+- Fixed a grammar typo ("a organization" → "an organization") in the summary and description of `DELETE /api/v2/organizations/{id}` and `PATCH /api/v2/organizations/{id}`, and in the summary of `GET /api/v2/organizations/{id}`
+
 ## [24.1.0](https://github.com/pipedrive/client-php/compare/24.0.0...24.1.0) (2026-12-17)
 ### Changed
 - The `custom_fields` description of the `POST` and `PATCH` request bodies of `/api/v2/deals`, `/api/v2/persons`, `/api/v2/organizations` and `/api/v2/activities` now lists the accepted value format per custom field type (for example an array of option IDs for `set`, an object with `value` and `currency` for `monetary`, an object with `value` for `address`, and 255 characters at most for `varchar`) and says unknown keys are rejected. Responses keep the previous description

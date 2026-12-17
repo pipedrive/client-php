@@ -6,14 +6,14 @@ Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**addOrganization()**](OrganizationsApi.md#addOrganization) | **POST** /organizations | Add a new organization
 [**addOrganizationFollower()**](OrganizationsApi.md#addOrganizationFollower) | **POST** /organizations/{id}/followers | Add a follower to an organization
-[**deleteOrganization()**](OrganizationsApi.md#deleteOrganization) | **DELETE** /organizations/{id} | Delete a organization
+[**deleteOrganization()**](OrganizationsApi.md#deleteOrganization) | **DELETE** /organizations/{id} | Delete an organization
 [**deleteOrganizationFollower()**](OrganizationsApi.md#deleteOrganizationFollower) | **DELETE** /organizations/{id}/followers/{follower_id} | Delete a follower from an organization
-[**getOrganization()**](OrganizationsApi.md#getOrganization) | **GET** /organizations/{id} | Get details of a organization
+[**getOrganization()**](OrganizationsApi.md#getOrganization) | **GET** /organizations/{id} | Get details of an organization
 [**getOrganizationFollowers()**](OrganizationsApi.md#getOrganizationFollowers) | **GET** /organizations/{id}/followers | List followers of an organization
 [**getOrganizationFollowersChangelog()**](OrganizationsApi.md#getOrganizationFollowersChangelog) | **GET** /organizations/{id}/followers/changelog | List followers changelog of an organization
 [**getOrganizations()**](OrganizationsApi.md#getOrganizations) | **GET** /organizations | Get all organizations
 [**searchOrganization()**](OrganizationsApi.md#searchOrganization) | **GET** /organizations/search | Search organizations
-[**updateOrganization()**](OrganizationsApi.md#updateOrganization) | **PATCH** /organizations/{id} | Update a organization
+[**updateOrganization()**](OrganizationsApi.md#updateOrganization) | **PATCH** /organizations/{id} | Update an organization
 
 
 ## `addOrganization()`
@@ -154,9 +154,9 @@ Name | Type | Description  | Notes
 deleteOrganization($id): \Pipedrive\versions\v2\Model\DeleteOrganizationResponse
 ```
 
-Delete a organization
+Delete an organization
 
-Marks a organization as deleted. After 30 days, the organization will be permanently deleted.
+Marks an organization as deleted. After 30 days, the organization will be permanently deleted.
 
 ### Example
 
@@ -286,7 +286,7 @@ Name | Type | Description  | Notes
 getOrganization($id, $include_fields, $custom_fields, $include_option_labels, $include_labels): \Pipedrive\versions\v2\Model\PostPatchGetOrganization
 ```
 
-Get details of a organization
+Get details of an organization
 
 Returns the details of a specific organization.
 
@@ -659,9 +659,9 @@ Name | Type | Description  | Notes
 updateOrganization($id, $update_organization_request_body): \Pipedrive\versions\v2\Model\PostPatchGetOrganization
 ```
 
-Update a organization
+Update an organization
 
-Updates the properties of a organization.
+Updates the properties of an organization.
 
 ### Example
 
