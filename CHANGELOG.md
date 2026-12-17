@@ -21,6 +21,42 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
   - `description`, `start_date` and `end_date` in `GET /api/v2/projects`, `POST /api/v2/projects`, `GET /api/v2/projects/archived`, `GET /api/v2/projects/{id}`, `PATCH /api/v2/projects/{id}` and `POST /api/v2/projects/{id}/archive`
   - `description` in `GET /api/v2/projectTemplates` and `GET /api/v2/projectTemplates/{id}`
 
+## [20.2.0](https://github.com/pipedrive/client-php/compare/20.1.0...20.2.0) (2026-12-17)
+### Added
+- Added `first_name` and `last_name` properties (`getFirstName`, `setFirstName`, `getLastName`, `setLastName`) to `PostPersonRequestBody` and `UpdatePersonRequestBody` for `POST /api/v2/persons` and `PATCH /api/v2/persons/{id}`. They cannot be combined with `name`. On `POST`, send both; one of them can be an empty string. On `PATCH`, you can send just one; the other keeps its current value. Values are saved as given, without automatic name splitting.
+### Changed
+- `PostPersonRequestBody::name` is now optional because `first_name` and `last_name` can be sent instead. `valid()` and `listInvalidProperties()` no longer report a missing `name` as invalid, and `getName()` is documented as `string|null`.
+
+## [20.1.0](https://github.com/pipedrive/client-php/compare/20.0.0...20.1.0) (2026-12-17)
+### Changed
+- Changed the type of `probability` from `float` to `int` in the v2 models `Deal`, `DealItem`, `DealPostRequestBody` and `PatchDealRequestBody`. Responses now deserialize `probability` as an integer, and the setter docblocks document `int|null`.
+
+## [20.0.0](https://github.com/pipedrive/client-php/compare/19.4.0...20.0.0) (2026-12-17)
+### Added
+- Documented activity custom fields in the v2 Activities API:
+  - `custom_fields` object on `ActivityRequestBody` (`POST /api/v2/activities`, `PATCH /api/v2/activities/{id}`) and on `ActivityItem` (responses)
+  - `custom_fields` and `include_option_labels` query parameters on `getActivities` and `getActivity`
+- Added `show_in_activity_types` to `ActivityFieldItemUiVisibility`, with the new model `ActivityFieldItemUiVisibilityShowInActivityTypes` (`show_in_all`, `activity_type_ids`).
+- Added `required_on_creation` and `required_on_completion` to `ActivityFieldItem`, with the new models `ActivityFieldItemRequiredOnCreation` and `ActivityFieldItemRequiredOnCompletion` (`required_in_all`, `activity_type_ids`).
+### Changed
+- BREAKING: `ActivitiesApi::getActivities` (and its `WithHttpInfo`, `Async`, `AsyncWithHttpInfo` and `Request` variants) now takes `$custom_fields` and `$include_option_labels` before `$limit` and `$cursor`. Callers that pass `$limit` or `$cursor` positionally must switch to named arguments or update the argument order.
+- BREAKING: `ProductFieldItem::getUiVisibility()` and `setUiVisibility()` now use the new `ProductFieldItemUiVisibility` class instead of `ActivityFieldItemUiVisibility`. The fields are unchanged (`add_visible_flag`, `details_visible_flag`).
+
+## [19.4.0](https://github.com/pipedrive/client-php/compare/19.3.0...19.4.0) (2026-12-16)
+### Added
+- Added optional PKCE support to the OAuth helpers in `Configuration` (v1 and v2): `getAuthorizationPageUrl()` accepts optional `$state`, `$codeChallenge` and `$codeChallengeMethod` (default `S256`) arguments, and `authorize()` accepts an optional `$codeVerifier` argument that is sent as `code_verifier`.
+- Added static helpers `Configuration::generateCodeVerifier()` and `Configuration::generateCodeChallenge()`.
+- Added a "Using PKCE" section and `state` validation examples to the OAuth section of the README.
+### Changed
+- OAuth token requests (`authorize()`, `refreshToken()` and token revocation) now create their HTTP client through a new protected `createOAuthHttpClient()` method, so it can be overridden in subclasses.
+
+## [19.3.0](https://github.com/pipedrive/client-php/compare/19.2.1...19.3.0) (2026-12-16)
+### Added
+- Documented new `track_open` and `track_click` fields on the Person object (enum: `no_preference_set`, `consent_given`, `consent_declined`). They are returned and accepted only if the company has the "Email tracking consent" setting enabled.
+### Changed
+- Updated v2 Persons endpoints to include the new fields: `GET /api/v2/persons`, `GET /api/v2/persons/{id}`, `POST /api/v2/persons` and `PATCH /api/v2/persons/{id}`. The `include_fields` query parameter now also accepts `track_open` and `track_click`.
+- Added `email_tracking_preference_change` to the possible values of the `items` query parameter of `GET /v1/persons/{id}/flow` and `GET /v1/deals/{id}/flow`, and updated the description of `GET /v1/personFields` (`getPersonFields`) to mention the new fields.
+
 ## [19.2.1](https://github.com/pipedrive/client-php/compare/19.2.0...19.2.1) (2026-11-06)
 ### Fixed
 - Corrected the `is_deleted` field in the request body of `PATCH /api/v2/deals/{id}`: it is only used to restore a deleted deal and accepts only `false`
